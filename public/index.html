@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مِرآة | MIRAAH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ودقيق، مستشار تقني يقول الحقيقة ويبيّن مصدرها
+   IDEA: شهادة فحص جودة من مختبر معايرة: درجة مختومة، محاور مقيسة، وملاحظات مرقّمة
+   PICTURE: الأداة نفسها؛ حلقة الدرجة الذهبية على الكحلي، ومرآة تمسح صفحة في الواجهة
+   COLOUR and TYPE: كحلي داكن مهيمن، ذهبي هادئ للتمييز، أبيض ورمادي فاتح؛ Amiri للشعار وIBM Plex Sans Arabic للنص
+   LAYOUT: شريط كحلي، حقل الرابط أولًا ثم المشاريع؛ التقرير: الدرجة، المحاور، القوة، الضعف، الفرص، التغطية */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f7,#0a1120);--card:light-dark(#ffffff,#101a2e);--ink:light-dark(#14203a,#e7ebf3);--muted:light-dark(#5a6579,#9ba7bc);--line:light-dark(#e1e4eb,#22304f);
+--navy:#0f1e3a;--navy2:#1a2c50;--gold:#c6a15b;--gold2:light-dark(#86662a,#d9b874);--goldbg:light-dark(#f6efe0,#272112);
+--crit:light-dark(#b3261e,#ff8a80);--high:light-dark(#b9541a,#ffab70);--med:light-dark(#7d6110,#e6c35c);--low:light-dark(#3d5c8c,#9bb7e6);--ok:light-dark(#1d7349,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,44px);font-weight:700}h2{font-size:clamp(21px,2.6vw,27px)}h3{font-size:18px}
+p{margin:0 0 .8em}a{color:var(--gold2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{background:var(--navy);color:#fff;padding:12px max(5vw,16px);position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff14}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:14px;cursor:pointer;background:none;border:0;color:inherit;padding:0;font:inherit}
+.logo{font-family:Amiri,serif;font-size:34px;line-height:1;color:var(--gold)}
+.tag{font-size:14px;color:#c9d2e3}
+.store{font-size:13px;color:#c9d2e3;border:1px solid #ffffff26;border-radius:99px;padding:4px 12px}
+.hero{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff}
+.heroin{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{color:#d2d9e6;font-size:17px;max-width:60ch}
+.urlf{display:flex;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.urlf input{flex:1 1 260px;font:16px/1.4 inherit;padding:14px 16px;border-radius:12px;border:1px solid #ffffff3a;background:#ffffff12;color:#fff;min-height:52px}
+.urlf input::placeholder{color:#9eabc4}
+.trio{color:var(--gold);font-weight:600;letter-spacing:0;margin:4px 0 0}
+.lens{width:100%;max-width:400px;justify-self:center;aspect-ratio:1}
+.scan{animation:scan 3.6s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(-70px)}to{transform:translateY(70px)}}
+@media(prefers-reduced-motion:reduce){.scan{animation:none}}
+.btn{font:600 15px/1.2 inherit;border-radius:12px;padding:12px 18px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14203a}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:14px}
+.btn.lg{padding:15px 30px;font-size:17px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{color:var(--crit)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.muted{color:var(--muted)}
+.note{color:var(--muted);font-size:15px;background:var(--goldbg);border-radius:12px;padding:12px 14px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:10px}
+.pc-top{display:flex;gap:14px;align-items:center}
+.pc-top h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+.host{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere;text-align:right}
+.meta{font-size:14px;color:var(--muted);margin:0}
+.empty{text-align:center;padding:40px 16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how b{display:block;color:var(--gold2);font-size:17px;margin-bottom:4px}
+.ring text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;fill:var(--ink)}
+.phead{padding-bottom:0}
+.ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.ph h1{margin:0;overflow-wrap:anywhere}
+.link{background:none;border:0;color:var(--gold2);font:600 15px inherit;cursor:pointer;padding:8px 0;min-height:44px}
+.chead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.m{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m h3{display:flex;gap:8px;align-items:center;margin:0;font-size:17px}
+.m h3 em{font-style:normal;font-size:12px;background:var(--goldbg);color:var(--gold2);padding:2px 8px;border-radius:99px}
+.m p{font-size:15px;color:var(--muted);margin:0}
+.m ol{padding-inline-start:20px;font-size:14px;margin:8px 0 0}.m li{margin-bottom:6px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:14px;flex:none}
+.bm{background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none;border:1px dashed var(--gold);min-height:44px;display:inline-flex;align-items:center}
+summary{cursor:pointer;font-weight:600}
+.paste label{font-weight:600;display:block;margin-bottom:6px}
+textarea,.paste input{width:100%;font:14px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.paste input{font:16px inherit;flex:1 1 220px;width:auto;min-height:44px}
+.paste .row{margin-top:10px}
+.file{position:relative;overflow:hidden;align-self:flex-start}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.evs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--goldbg);border-radius:99px;padding:4px 6px 4px 12px;font-size:14px}
+.chip button{border:0;background:transparent;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:16px}
+.tog{display:flex;gap:10px;align-items:center;margin:8px 0 16px;font-weight:500}
+.tog input{width:20px;height:20px;accent-color:var(--gold)}
+.prog{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.prog li{padding-inline-start:26px;position:relative;color:var(--muted)}
+.prog li::before{content:"";position:absolute;inset-inline-start:4px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.prog li.done::before{background:var(--ok)}.prog li.now{color:var(--ink);font-weight:600}.prog li.now::before{background:var(--gold);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.3}}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.rhead .ring text{fill:#fff}.rhead p{color:#d2d9e6}.rhead .btn:not(.gold){background:#ffffff10;color:#fff;border-color:#ffffff30}
+.score{text-align:center}.lvl{color:var(--gold);font-weight:700;font-size:18px;margin-top:4px}
+.kicker{font-size:14px;color:var(--gold)!important;margin-bottom:4px}
+.srcs{font-size:14px}
+.warn{background:var(--goldbg);color:var(--gold2);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.crow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border:0}
+.cl{font-weight:500;font-size:15px}.crow b{text-align:left;font-variant-numeric:tabular-nums}
+.crow small{grid-column:1/-1;color:var(--muted);font-size:13px;margin-top:-4px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;direction:rtl}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.bar.na i{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.tile b{display:block;font-size:22px;white-space:nowrap}.tile span{font-size:13px;color:var(--muted)}
+.sh{display:flex;align-items:center;gap:10px;margin:34px 0 12px;font-size:22px}
+.sh span{font-size:14px;background:var(--goldbg);color:var(--gold2);border-radius:99px;padding:2px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.cards .card h4{margin:0 0 6px;font-size:17px}.cards .card p{font-size:15px;margin:0 0 6px}
+.lab{font-weight:600;color:var(--gold2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font:500 14px inherit;cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.issue>summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 16px;list-style:none;align-items:center}
+.issue>summary::-webkit-details-marker{display:none}
+.it{font-weight:600}.ic{grid-column:2;font-size:13px;color:var(--muted);font-weight:400}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;border:1px solid currentColor}
+.pill.critical{color:var(--crit)}.pill.high{color:var(--high)}.pill.medium{color:var(--med)}.pill.low{color:var(--low)}
+.ib{padding:0 16px 16px;border-top:1px solid var(--line)}
+.ib dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 14px;margin:14px 0}
+.ib dt{font-weight:600;color:var(--gold2);font-size:14px}.ib dd{margin:0;font-size:15px}
+.det{font-size:14px;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.pr{border:1px solid var(--gold);border-radius:12px;overflow:hidden}
+.prh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--goldbg);padding:6px 6px 6px 12px;padding-inline-start:12px}
+.prh b{font-size:14px;color:var(--gold2)}
+.pr pre{margin:0;padding:12px 14px;white-space:pre-wrap;font:14px/1.7 "IBM Plex Sans Arabic",sans-serif;direction:rtl}
+ul.cov{padding-inline-start:20px;margin:0}ul.cov li{margin-bottom:6px;font-size:15px}
+.plist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:14px}
+.plist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.plist span{direction:ltr;overflow-wrap:anywhere}
+.hist{display:grid;gap:8px}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
+.hrow.on{border-color:var(--gold)}
+.hrow .grow{flex:1 1 160px}
+.cmpt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:center;text-align:center}
+.delta{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1}
+.up{color:var(--ok)}.down{color:var(--crit)}
+.clist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.clist li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.modal{position:fixed;inset:0;background:#0a1120b3;z-index:50;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.mbox pre{white-space:pre-wrap;font:14px/1.75 "IBM Plex Sans Arabic",sans-serif;background:var(--bg);border-radius:12px;padding:14px;max-height:52vh;overflow:auto}
+.mbox input{width:100%;font:16px inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0 14px;min-height:44px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.pdfwrap{position:fixed;top:0;left:-10000px;width:820px;background:#fff;color-scheme:light;direction:rtl;padding:10px}
+.pdfwrap .band{padding:10px}
+.wiz .st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.wiz .st .n{width:36px;height:36px;font-size:17px}.wiz .st.ok .n{background:var(--ok);color:#fff}
+.wiz .st h3{margin:4px 0 10px;font-size:19px}.wiz .st p{margin:10px 0 0;font-size:15px}
+.wiz textarea{min-height:90px}.okt{color:var(--ok);font-weight:600}
+.go{margin-top:18px}.wide{flex:1 1 100%}
+.adv{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.adv ol{font-size:14px;padding-inline-start:20px}.adv .row{margin:10px 0}
+.shots{margin-top:16px}.shotrow{display:flex;gap:22px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.shots figure{margin:0;text-align:center}.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shots img{display:block;background:#fff;box-shadow:0 12px 30px #0f1e3a33}
+.desk img{width:min(100%,560px);border:7px solid var(--navy);border-bottom-width:16px;border-radius:12px}
+.phone img{width:min(42vw,170px);border:7px solid var(--navy);border-radius:24px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px 40px}
+@media(max-width:860px){.methods,.how{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.heroin{grid-template-columns:minmax(0,1fr)}.lens{display:none}.tag{display:none}
+.rhead{grid-template-columns:minmax(0,1fr);text-align:center}.rhead .row{justify-content:center}
+.ib dl{grid-template-columns:minmax(0,1fr)}.ib dd{margin-bottom:6px}.crow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}
+.cmpt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmpt .dl{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><button class="brand" data-act="home" aria-label="مِرآة، الصفحة الرئيسية"><span class="logo">مِرآة</span><span class="tag">منصتك تحت المجهر.</span></button><span id="store" class="store">محفوظ في هذا المتصفح</span></div></header>
+<main id="app"></main>
+<p class="foot">مِرآة لا تعرض نتائج تقديرية: كل درجة مبنية على فحص فعلي، وما لم يُفحص يُذكر صراحة.</p>
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" id="mbody"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pathOf=u=>{try{const x=new URL(u);let p=x.pathname;try{p=decodeURI(p)}catch(e){}return p+(x.search||'')+(/^#\//.test(x.hash)?x.hash:'')}catch(e){return String(u)}};
+const hostOf=u=>{try{return new URL(u).host}catch(e){return String(u)}};
+const fmt=t=>{try{return new Date(t).toLocaleString('ar-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'})}catch(e){return new Date(t).toISOString().slice(0,16)}};
+const SEV={critical:'حرجة',high:'مرتفعة',medium:'متوسطة',low:'منخفضة'};const SO={critical:0,high:1,medium:2,low:3};
+const CATS={design:['التصميم والهوية البصرية',12],ux:['تجربة المستخدم والتنقل',16],mobile:['التوافق مع الجوال',14],perf:['السرعة والأداء',14],content:['وضوح المحتوى وتنظيمه',10],a11y:['سهولة الوصول',12],seo:['أساسيات SEO',11],security:['أساسيات الأمان',11]};
+const SRC={auto:'فحص آلي',lh:'Lighthouse',live:'قياس حي',ai:'ذكاء اصطناعي'};
+const KEEP='\n\nحافظ على التصميم الحالي وجميع الصفحات والوظائف والمحتوى كما هي، ولا تعدّل أي شيء خارج نطاق هذا الطلب. بعد التنفيذ اذكر ما عدّلته بالتحديد.';
+const lvl=s=>s==null?'غير مكتمل':s>=90?'ممتاز':s>=75?'جيد جدًا':s>=60?'جيد':s>=40?'يحتاج إلى تحسين':'ضعيف';
+const newEv=()=>({pages:[],lives:[],perf:null,headers:null,psi:null,images:[],items:[]});
+const S={uploads:[],extra:[],projects:[],view:'home',pid:null,rid:null,collecting:false,ev:newEv(),aiOn:true,filter:'all',cmp:null,busy:false,progress:[]};
+let DB=null,UID=null,SAMPLE=null,DL=null,IMG=null,runCtl=null,mpCtl=null,libP=null;
+const cur=()=>S.projects.find(p=>p.id===S.pid);
+
+/* ---------- التخزين (في هذا المتصفح) ---------- */
+const LSK='miraah.v1';
+function saveLocal(){try{localStorage.setItem(LSK,JSON.stringify(S.projects))}catch(e){S.projects.forEach(p=>p.reports.slice(0,-1).forEach(r=>{delete r.shots}));try{localStorage.setItem(LSK,JSON.stringify(S.projects))}catch(e2){toast('مساحة التخزين في المتصفح ممتلئة؛ احذف مشاريع قديمة.')}}}
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem(LSK)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+const saveProject=()=>saveLocal(),saveReport=()=>saveLocal(),dropDoc=()=>{};
+function setStore(){$('#store').textContent='محفوظ في هذا المتصفح'}
+
+/* ---------- الاتصال بالخادم ---------- */
+async function api(path,opts){const r=await fetch(path,opts);const t=(await r.text()).trim();try{return JSON.parse(t)}catch(e){return{error:{message:r.status===404?'no_server':'bad_response',code:r.status}}}}
+async function getPage(u,sig){try{const j=await api('/api/fetch?url='+encodeURIComponent(u),{signal:sig});return j&&typeof j==='object'?j:{url:u,status:0}}catch(e){if(e&&e.name==='AbortError')throw e;return{url:u,status:0,error:'network'}}}
+async function getPSI(u,st,sig){try{return await api('/api/psi?url='+encodeURIComponent(u)+'&strategy='+st,{signal:sig})}catch(e){if(e&&e.name==='AbortError')throw e;return{error:{message:'network'}}}}
+function psiErrMsg(m){const e=m&&m.error||{},s=String(e.message||'')+' '+String(e.code||'');return /missing_key/.test(s)?'لم يُضبط مفتاح Google (PSI_KEY) في إعدادات Netlify':/429|RESOURCE_EXHAUSTED|Quota/i.test(s)?'حصة Google اليومية انتهت؛ أعد المحاولة لاحقًا':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT|NO_FCP/i.test(s)?'تعذّر على Google فتح الموقع':'تعذّر الحصول على التقرير هذه المرة'}
+function shotOf(j,full){const l=j&&j.lighthouseResult;if(!l)return null;const fp=l.fullPageScreenshot&&l.fullPageScreenshot.screenshot&&l.fullPageScreenshot.screenshot.data;const fs=l.audits&&l.audits['final-screenshot']&&l.audits['final-screenshot'].details&&l.audits['final-screenshot'].details.data;const d=full?fp:fs;return typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(d)?d:null}
+const b64=d=>{const m=/^data:([^;]+);base64,(.*)$/.exec(d||'');return m?{mime:m[1],data:m[2]}:null};
+async function aiCall(prompt,images,sig){
+  const parts=[{text:prompt}].concat(images.map(i=>({inline_data:{mime_type:i.mime,data:i.data}})));
+  const j=await api('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:0.3,maxOutputTokens:32768}}),signal:sig});
+  if(j.error){const e=new Error(j.error.message||'ai');e.code=j.error.code||j.error.status;throw e}
+  const c=(j.candidates||[])[0];const txt=((c&&c.content&&c.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
+  if(!txt)throw new Error('empty');
+  const s=txt.replace(/^```(?:json)?\s*/,'').replace(/```\s*$/,'').trim();
+  try{return JSON.parse(s)}catch(e){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(s.slice(a,b+1));throw new Error('invalid_json')}}
+function fileToImg(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(b64(c.toDataURL('image/jpeg',.82)))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+const ASSET=/\.(pdf|jpe?g|png|gif|webp|svg|ico|zip|mp4|mp3|css|js|xml|json|txt|woff2?)$/i,MAXP=12;
+function setLast(t){S.progress[S.progress.length-1]=t;drawProg()}
+async function gather(p,ev,sig){
+  step('الاتصال بالموقع وجلب الصفحة الرئيسية');
+  const psiM=getPSI(p.url,'mobile',sig),psiD=getPSI(p.url,'desktop',sig);
+  const home=await getPage(p.url,sig);
+  if(home.error&&home.error.message==='no_server')throw new Error('خدمة التحليل غير متصلة. تأكد من نشر الموقع على Netlify مع مجلد netlify.');
+  if(!home.status)throw new Error('تعذّر الوصول إلى الموقع. تأكد أن الرابط صحيح وأن الموقع منشور.');
+  ev.headers=home.headers||null;ev.pages.push(home);
+  const origin=new URL(home.url||p.url).origin,seen=new Set([(home.url||'').split('#')[0],p.url.split('#')[0],p.url+'/']),queue=[];
+  const add=(html,base)=>{try{const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('a[href]').forEach(a=>{try{const x=new URL(a.getAttribute('href'),base);x.hash='';if(x.origin===origin&&!ASSET.test(x.pathname)&&!seen.has(x.href)){seen.add(x.href);queue.push(x.href)}}catch(e){}})}catch(e){}};
+  if(home.html)add(home.html,home.url||p.url);
+  S.extra.forEach(u=>{if(!seen.has(u)){seen.add(u);queue.unshift(u)}});
+  if(queue.length){step('اكتشاف الصفحات الداخلية وفحصها');
+    while(queue.length&&ev.pages.length<MAXP){const batch=queue.splice(0,3);const rs=await Promise.all(batch.map(u=>getPage(u,sig)));rs.forEach(r=>{ev.pages.push(r);if(r.html)add(r.html,r.url)});setLast('اكتشاف الصفحات الداخلية وفحصها ('+ev.pages.length+' صفحة)')}}
+  step('قياس الأداء وسهولة الوصول عبر Google Lighthouse على الجوال وسطح المكتب (حتى دقيقة)');
+  const [m,d]=await Promise.all([psiM,psiD]);
+  if(m&&m.lighthouseResult)ev.psi=m;else ev.psiErr=psiErrMsg(m);
+  const sm=shotOf(m,false),sd=shotOf(d,false),fm=shotOf(m,true);ev.shots={};if(sm)ev.shots.mobile=sm;if(sd)ev.shots.desktop=sd;
+  [fm||sm,sd].forEach(x=>{const o=b64(x);if(o)ev.images.push(o)});
+  S.uploads.forEach(u=>ev.images.push(u))}
+
+/* ---------- أدوات الواجهة ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function modal(h){$('#mbody').innerHTML=h;$('#modal').hidden=false;const f=$('#mbody').querySelector('input,textarea,button');if(f)f.focus()}
+function closeModal(){if(mpCtl){mpCtl.abort();mpCtl=null}$('#modal').hidden=true;$('#mbody').innerHTML=''}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){modal(`<h3>انسخ النص</h3><p class="muted">تعذّر النسخ التلقائي. حدّد النص وانسخه.</p><textarea id="cpt" rows="10" readonly>${esc(t)}</textarea><div class="row" style="margin-top:12px"><button class="btn" data-act="close">إغلاق</button></div>`);const a=$('#cpt');a.focus();a.select()}}
+function ring(s,size){const r=size/2-size*.08,c=2*Math.PI*r,v=s==null?0:s,w=Math.max(6,size*.075);
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${s==null?'بلا تقييم':s+' من 100'}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="${w}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#c6a15b" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="${Math.round(size*.3)}">${s==null?'—':s}</text></svg>`}
+
+/* ---------- قراءة الصفحات ---------- */
+function findSecrets(html){const out=[];
+  if(/sk_live_[0-9a-zA-Z]{10,}/.test(html))out.push('مفتاح Stripe سري (sk_live_…)');
+  if(/AKIA[0-9A-Z]{16}/.test(html))out.push('مفتاح AWS (AKIA…)');
+  if(/-----BEGIN (RSA |EC )?PRIVATE KEY/.test(html))out.push('مفتاح خاص (PRIVATE KEY)');
+  if(/sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}/.test(html))out.push('مفتاح API لخدمة ذكاء اصطناعي (sk-…)');
+  (html.match(/eyJ[\w-]{8,}\.eyJ[\w-]{8,}\.[\w-]{8,}/g)||[]).slice(0,20).forEach(j=>{try{const p=JSON.parse(atob(j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(p.role==='service_role')out.push('مفتاح Supabase بصلاحية service_role')}catch(e){}});
+  return [...new Set(out)]}
+function facts(pg){
+  const d=new DOMParser().parseFromString(pg.html,'text/html');const $$=s=>[...d.querySelectorAll(s)];
+  const mn=n=>{const m=$$('meta').find(x=>(x.getAttribute('name')||'').toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():null};
+  const nm=el=>((el.textContent||'').replace(/\s+/g,' ').trim()||el.getAttribute('aria-label')||el.getAttribute('title')||(el.querySelector('img[alt]')&&el.querySelector('img[alt]').getAttribute('alt'))||(el.querySelector('svg title')&&el.querySelector('svg title').textContent)||'').trim();
+  const scripts=$$('script');
+  const f={url:pg.url,path:pathOf(pg.url),status:pg.status||200,title:(d.title||'').trim(),desc:mn('description'),vp:mn('viewport'),
+    lang:d.documentElement.getAttribute('lang')||'',dir:(d.documentElement.getAttribute('dir')||(d.body&&d.body.getAttribute('dir'))||'').toLowerCase(),
+    heads:$$('h1,h2,h3,h4,h5,h6').map(h=>({l:+h.tagName[1],t:nm(h).slice(0,80)})),
+    imgs:$$('img').map(i=>({src:i.getAttribute('src')||i.getAttribute('data-src')||'',alt:i.hasAttribute('alt')?i.getAttribute('alt'):null,dim:i.hasAttribute('width')&&i.hasAttribute('height'),lazy:i.getAttribute('loading')==='lazy'})),
+    links:$$('a').map(a=>({href:a.getAttribute('href'),text:nm(a).slice(0,60),target:a.getAttribute('target'),rel:(a.getAttribute('rel')||'').toLowerCase()})),
+    btns:$$('button,[role=button],input[type=submit],input[type=button]').map(b=>({text:(b.tagName==='INPUT'?(b.getAttribute('value')||b.getAttribute('aria-label')||''):nm(b)).slice(0,60)})),
+    ins:$$('input,select,textarea').filter(i=>!/^(hidden|submit|button|image|reset)$/i.test(i.getAttribute('type')||'')).map(i=>{const id=i.getAttribute('id');let lab=null;try{lab=(id&&d.querySelector('label[for="'+CSS.escape(id)+'"]'))||i.closest('label')}catch(e){}return{type:(i.getAttribute('type')||i.tagName.toLowerCase()).toLowerCase(),name:(i.getAttribute('name')||id||'').slice(0,40),label:!!lab||!!i.getAttribute('aria-label')||!!i.getAttribute('aria-labelledby')||!!i.getAttribute('title'),ph:(i.getAttribute('placeholder')||'').slice(0,40),lt:lab?nm(lab).slice(0,40):''}}),
+    forms:$$('form').length,
+    headBlocking:$$('head script[src]').filter(s=>!s.hasAttribute('async')&&!s.hasAttribute('defer')&&(s.getAttribute('type')||'')!=='module').map(s=>s.getAttribute('src')),
+    mixed:/^https:/i.test(pg.url)?$$('img[src],script[src],link[rel~="stylesheet"][href],iframe[src],video[src],audio[src],source[src]').map(e=>e.getAttribute('src')||e.getAttribute('href')).filter(u=>/^http:\/\//i.test(u||'')):[],
+    canonical:!!d.querySelector('link[rel="canonical"]'),og:$$('meta').some(x=>/^og:/i.test(x.getAttribute('property')||'')),favicon:!!d.querySelector('link[rel~="icon"]'),
+    nav:$$('nav a,header a').map(a=>nm(a).slice(0,40)).filter(Boolean).slice(0,25),
+    size:pg.len||pg.html.length,secrets:findSecrets(pg.html),rendered:!!pg.rendered,scripts:scripts.length};
+  const shell=!!d.querySelector('#root:empty,#app:empty,#__next:empty,#__nuxt:empty,#svelte:empty');
+  $$('script,style,noscript,template,svg').forEach(e=>e.remove());
+  const elCount=d.body?d.body.querySelectorAll('*').length:0;
+  f.text=((d.body&&d.body.textContent)||'').replace(/\s+/g,' ').trim();f.textLen=f.text.length;
+  f.arabic=(f.text.match(/[؀-ۿ]/g)||[]).length>(f.text.match(/[A-Za-z]/g)||[]).length;
+  f.spa=!f.rendered&&f.textLen<200&&f.scripts>0&&(shell||elCount<5);
+  return f}
+
+/* ---------- الفحوص الآلية ---------- */
+function runChecks(F,site,ev){
+  const out=[],good=[];const B=F.filter(f=>!f.spa);
+  const L=arr=>arr.slice(0,6).map(f=>f.path);
+  const plist=pg=>pg.length?pg.join('، '):'';
+  function hit(id,cat,sev,title,pages,detail,impact,cause,fix,expected,prompt){out.push({key:'c:'+id,src:'auto',cat,sev,title,pages,detail,impact,cause,fix,expected,prompt:prompt+KEEP})}
+  if(/^http:/i.test(site))hit('https','security','critical','الموقع لا يستخدم اتصالًا مشفّرًا (HTTPS)',['كل الصفحات'],'','المتصفحات تعرض تحذير «غير آمن»، وتصبح بيانات النماذج مكشوفة أثناء النقل، ويتراجع ترتيب الموقع في البحث.','النطاق غير مربوط بشهادة SSL أو لا تتم إعادة التوجيه إلى https.','فعّل شهادة SSL وأعد توجيه كل روابط http إلى https.','اتصال مشفّر، واختفاء تحذير المتصفح، وثقة أعلى من الزوار.','فعّل HTTPS لموقعي: اربط النطاق بشهادة SSL، وأضف إعادة توجيه دائمة (301) من كل عناوين http:// إلى https://، وحدّث أي روابط داخلية أو موارد (صور، سكربتات، خطوط) تبدأ بـ http:// لتستخدم https://.');
+  else if(F.length)good.push({title:'الاتصال مشفّر عبر HTTPS',why:'يحمي بيانات الزوار ويمنع تحذيرات المتصفح.',leverage:'أبرز علامات الأمان (مثل أيقونة القفل أو عبارة «اتصال آمن») قرب نماذج الدفع والتسجيل.'});
+  const sec=F.filter(f=>f.secrets.length);
+  if(sec.length)hit('secrets','security','critical','مفاتيح سرية مكشوفة داخل كود الصفحات',L(sec),'رُصد: '+[...new Set(sec.flatMap(f=>f.secrets))].join('، ')+'. (لا يعرض التقرير المفتاح نفسه.)','أي زائر يستطيع قراءة المفتاح من الكود واستخدامه للوصول إلى بياناتك أو حسابك المدفوع.','وُضع مفتاح خادم سري في كود الواجهة الأمامية بدل الخادم أو متغيرات البيئة.','انقل المفتاح إلى الخادم فورًا، ثم ألغِه وأنشئ مفتاحًا جديدًا.','إغلاق ثغرة تسريب البيانات أو الفوترة.','في موقعي يظهر مفتاح سري داخل كود الواجهة الأمامية ('+[...new Set(sec.flatMap(f=>f.secrets))].join('، ')+'). أزل هذا المفتاح من أي كود يصل إلى المتصفح، وانقل العمليات التي تحتاجه إلى دالة خادم (Edge/Serverless Function) تقرأ المفتاح من متغيرات البيئة. في الواجهة استخدم فقط المفاتيح العامة المخصصة للمتصفح (مثل anon key في Supabase مع سياسات RLS). وذكّرني بإلغاء المفتاح القديم وإنشاء مفتاح جديد.');
+  const noVp=F.filter(f=>!f.vp);
+  if(noVp.length)hit('viewport','mobile','critical','وسم viewport مفقود، فلا تتكيف الصفحة مع شاشة الجوال',L(noVp),'','على الجوال تظهر الصفحة مصغّرة كنسخة سطح المكتب، ويضطر الزائر للتكبير والتمرير الأفقي.','لا يوجد <meta name="viewport"> في رأس الصفحة.','أضف وسم viewport إلى رأس كل صفحة.','عرض صحيح ومقروء على الجوال مباشرة.','أضف إلى وسم <head> في كل صفحات الموقع: <meta name="viewport" content="width=device-width, initial-scale=1">، ثم تأكد أن التخطيط يتكيف مع العرض 360px دون تمرير أفقي.');
+  else if(F.length)good.push({title:'الصفحات مهيأة للعرض على الجوال',why:'وسم viewport موجود في كل الصفحات المفحوصة.',leverage:'اختبر الصفحات بعرض 360px للتأكد أن كل الأقسام تستفيد من ذلك.'});
+  const zoom=F.filter(f=>f.vp&&/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/i.test(f.vp));
+  if(zoom.length)hit('zoom','a11y','medium','تكبير الصفحة معطّل على الجوال',L(zoom),'قيمة viewport: '+zoom[0].vp,'ضعاف البصر لا يستطيعون تكبير النص أو الصور.','وسم viewport يحتوي user-scalable=no أو maximum-scale=1.','احذف قيود التكبير من وسم viewport.','يستطيع كل زائر تكبير المحتوى عند الحاجة.','عدّل وسم viewport في كل الصفحات ليصبح: <meta name="viewport" content="width=device-width, initial-scale=1"> واحذف user-scalable=no و maximum-scale. إذا كان الهدف منع التكبير التلقائي عند لمس الحقول، فاجعل حجم خط حقول الإدخال 16px بدلًا من ذلك.');
+  const noT=F.filter(f=>!f.title);
+  if(noT.length)hit('title','seo','high','صفحات بلا عنوان (title)',L(noT),'','يظهر عنوان فارغ أو الرابط في نتائج البحث وتبويب المتصفح، فتقل النقرات.','وسم <title> غير موجود أو فارغ.','أضف عنوانًا وصفيًا فريدًا لكل صفحة.','ظهور أوضح في البحث وتبويبات المتصفح.','أضف وسم <title> فريدًا ووصفيًا لكل صفحة من الصفحات التالية: '+plist(L(noT))+'. اجعل كل عنوان بين 30 و60 حرفًا بالصيغة: «اسم الصفحة | اسم الموقع».');
+  const badT=F.filter(f=>f.title&&(f.title.length>65||f.title.length<8));
+  if(badT.length)hit('titlelen','seo','low','عناوين صفحات قصيرة جدًا أو طويلة جدًا',L(badT),badT.slice(0,3).map(f=>f.path+': «'+f.title.slice(0,70)+'»').join(' · '),'محركات البحث تقص العنوان الطويل، والعنوان القصير جدًا لا يصف الصفحة.','طول العنوان خارج المدى المناسب (8 إلى 65 حرفًا).','اضبط طول كل عنوان بين 30 و60 حرفًا.','عناوين مقروءة كاملة في نتائج البحث.','أعد صياغة وسم <title> في الصفحات: '+plist(L(badT))+' ليكون بين 30 و60 حرفًا، يبدأ باسم الصفحة ثم اسم الموقع.');
+  const tt={};F.forEach(f=>{if(f.title)(tt[f.title]=tt[f.title]||[]).push(f.path)});const dup=Object.entries(tt).filter(([,v])=>v.length>1);
+  if(dup.length)hit('duptitle','seo','medium','عنوان واحد مكرر لعدة صفحات',dup[0][1].slice(0,6),'العنوان المكرر: «'+dup[0][0].slice(0,70)+'»','محركات البحث لا تميّز بين الصفحات، والزائر لا يعرف أي تبويب هو أي صفحة.','العنوان مضبوط مرة واحدة للموقع كله بدل كل صفحة.','اجعل لكل صفحة عنوانًا خاصًا بمحتواها.','فهرسة أفضل لكل صفحة على حدة.','اجعل لكل صفحة وسم <title> خاصًا بها بدل العنوان المكرر «'+dup[0][0].slice(0,60)+'» في الصفحات: '+dup[0][1].slice(0,6).join('، ')+'. الصيغة: «اسم الصفحة | اسم الموقع».');
+  else if(F.length>1&&!noT.length)good.push({title:'لكل صفحة عنوان مميز',why:'العناوين موجودة وغير مكررة، مما يساعد البحث والتنقل بين التبويبات.',leverage:'أضف كلمات يبحث بها عملاؤك فعلًا في بداية كل عنوان.'});
+  const noD=F.filter(f=>!f.desc);
+  if(noD.length)hit('desc','seo','medium','وصف الصفحة (meta description) مفقود',L(noD),'','محركات البحث تقتطع نصًا عشوائيًا من الصفحة لعرضه تحت الرابط، فيبدو غير مقنع.','لا يوجد <meta name="description">.','أضف وصفًا مقنعًا لكل صفحة.','مقتطف بحث جذاب يرفع نسبة النقر.','أضف <meta name="description" content="..."> لكل صفحة من: '+plist(L(noD))+'. اكتب لكل صفحة وصفًا من 120 إلى 155 حرفًا يلخّص محتواها ويتضمن دعوة للزيارة، باللغة نفسها التي كُتبت بها الصفحة.');
+  const noL=F.filter(f=>!f.lang);
+  if(noL.length)hit('lang','a11y','medium','لغة الصفحة غير محددة (lang)',L(noL),'','قارئات الشاشة قد تنطق العربية بنطق إنجليزي، ومحركات البحث لا تعرف لغة المحتوى.','وسم <html> بلا خاصية lang.','أضف lang المناسبة لوسم html.','نطق صحيح لقارئات الشاشة وفهرسة لغوية دقيقة.','أضف الخاصية lang إلى وسم <html> في كل الصفحات (مثل <html lang="ar" dir="rtl"> للمحتوى العربي).');
+  const noR=F.filter(f=>f.arabic&&f.dir!=='rtl'&&!f.spa);
+  if(noR.length)hit('rtl','ux','medium','محتوى عربي دون تحديد الاتجاه من اليمين لليسار في وسم الصفحة',L(noR),'','قد تنعكس علامات الترقيم والأرقام، وتظهر القوائم والأيقونات في الجهة الخطأ في بعض المتصفحات.','لا توجد dir="rtl" على وسم <html> أو <body> (قد يكون الاتجاه مضبوطًا عبر CSS فقط).','اضبط dir="rtl" على وسم html.','اتجاه صحيح وثابت للنص والعناصر.','اضبط dir="rtl" و lang="ar" على وسم <html> في الصفحات: '+plist(L(noR))+'، وراجع أن الأيقونات الاتجاهية (الأسهم، زر الرجوع) والهوامش تتبع الاتجاه من اليمين لليسار باستخدام خصائص CSS المنطقية (margin-inline-start بدل margin-left).');
+  const noH=B.filter(f=>!f.heads.some(h=>h.l===1));
+  if(noH.length)hit('h1','seo','medium','صفحات بلا عنوان رئيسي (H1)',L(noH),'','محركات البحث وقارئات الشاشة لا تعرف موضوع الصفحة الأساسي.','العنوان الرئيسي منسق شكليًا بخط كبير لكنه ليس وسم <h1>، أو غير موجود.','اجعل العنوان الرئيسي لكل صفحة وسم h1 واحدًا.','بنية أوضح للبحث وسهولة الوصول.','في الصفحات: '+plist(L(noH))+' اجعل العنوان الرئيسي الظاهر أعلى الصفحة وسم <h1> واحدًا يصف موضوعها، دون تغيير شكله الحالي (انقل التنسيق نفسه إلى h1).');
+  const mH=B.filter(f=>f.heads.filter(h=>h.l===1).length>1);
+  if(mH.length)hit('h1multi','seo','low','أكثر من عنوان H1 في الصفحة نفسها',L(mH),mH.slice(0,2).map(f=>f.path+': '+f.heads.filter(h=>h.l===1).map(h=>'«'+h.t.slice(0,30)+'»').join('، ')).join(' · '),'يضعف وضوح الموضوع الرئيسي للصفحة.','استُخدم h1 لتنسيق عناوين فرعية.','أبقِ h1 واحدًا وحوّل البقية إلى h2.','تسلسل عناوين منطقي.','في الصفحات: '+plist(L(mH))+' أبقِ وسم <h1> واحدًا فقط للعنوان الرئيسي، وحوّل العناوين الأخرى إلى <h2> أو <h3> بحسب موقعها مع الحفاظ على شكلها الحالي عبر CSS.');
+  const sk=B.filter(f=>f.heads.some((h,i)=>i>0&&h.l-f.heads[i-1].l>1));
+  if(sk.length)hit('hskip','a11y','low','قفز في مستويات العناوين (مثل H2 ثم H4)',L(sk),'','مستخدمو قارئات الشاشة يتنقلون بالعناوين ويضيعون عند القفز بين المستويات.','اختيار وسم العنوان بحسب حجمه لا موقعه.','رتّب العناوين تدريجيًا h1 ثم h2 ثم h3.','تنقّل منطقي بالعناوين.','رتّب وسوم العناوين في الصفحات: '+plist(L(sk))+' بحيث لا يُقفز مستوى (h2 يتبعه h3 وليس h4)، مع إبقاء الأحجام الظاهرة كما هي عبر CSS.');
+  const alt=B.map(f=>({f,m:f.imgs.filter(i=>i.alt===null)})).filter(x=>x.m.length);const totalImgs=B.reduce((s,f)=>s+f.imgs.length,0);
+  if(alt.length){const n=alt.reduce((s,x)=>s+x.m.length,0);const ex=alt.flatMap(x=>x.m.map(i=>(i.src||'').split('/').pop().split('?')[0])).filter(Boolean).slice(0,6);
+    hit('alt','a11y','high',n+' صورة بلا نص بديل (alt)',alt.slice(0,6).map(x=>x.f.path),ex.length?'أمثلة: '+ex.join('، '):'','قارئات الشاشة لا تصف الصور للمكفوفين، ويفقد الموقع فرصة الظهور في بحث الصور.','الصور مضافة دون خاصية alt.','أضف alt وصفيًا للصور المهمة، و alt="" للصور الزخرفية.','موقع أوضح لمستخدمي قارئات الشاشة وفهرسة أفضل للصور.','أضف خاصية alt لكل صورة في الصفحات: '+plist(alt.slice(0,6).map(x=>x.f.path))+(ex.length?' (منها: '+ex.join('، ')+')':'')+'. للصور التي تحمل معنى (منتجات، أشخاص، شعارات) اكتب وصفًا عربيًا قصيرًا دقيقًا لما تظهره، وللصور الزخرفية فقط استخدم alt="".')}
+  else if(totalImgs>0)good.push({title:'كل الصور لها نص بديل',why:'يجعل الصور مفهومة لقارئات الشاشة ومحركات البحث.',leverage:'راجع أن النصوص البديلة تصف محتوى الصورة فعلًا وليست أسماء ملفات.'});
+  const nl=B.map(f=>({f,m:f.ins.filter(i=>!i.label)})).filter(x=>x.m.length);
+  if(nl.length){const ex=nl.flatMap(x=>x.m.map(i=>i.type+(i.ph?' «'+i.ph+'»':i.name?' ('+i.name+')':''))).slice(0,6);
+    hit('labels','a11y','high','حقول إدخال بلا تسمية (label)',nl.slice(0,6).map(x=>x.f.path),'أمثلة: '+ex.join('، '),'قارئات الشاشة لا تعلن عن الحقل، ويختفي النص التوضيحي (placeholder) بمجرد الكتابة فينسى المستخدم ما المطلوب.','الاعتماد على placeholder بدل وسم label مرتبط بالحقل.','اربط كل حقل بتسمية ظاهرة.','نماذج أوضح وأقل أخطاء في التعبئة.','في النماذج بالصفحات: '+plist(nl.slice(0,6).map(x=>x.f.path))+' أضف لكل حقل إدخال وسم <label for="..."> ظاهرًا فوق الحقل مرتبطًا بـ id الحقل (الحقول: '+ex.join('، ')+'). أبقِ placeholder مثالًا توضيحيًا فقط، ولا تغيّر منطق إرسال النموذج.')}
+  const nb=B.map(f=>({f,m:f.btns.filter(b=>!b.text).length})).filter(x=>x.m);
+  if(nb.length)hit('btnname','a11y','high','أزرار بلا اسم مقروء (أيقونات فقط)',nb.slice(0,6).map(x=>x.f.path),'عدد الأزرار: '+nb.reduce((s,x)=>s+x.m,0),'مستخدم قارئ الشاشة يسمع «زر» فقط دون معرفة وظيفته.','أزرار تحتوي أيقونة SVG أو صورة دون نص أو aria-label.','أضف aria-label يصف وظيفة كل زر أيقونة.','أزرار مفهومة للجميع.','في الصفحات: '+plist(nb.slice(0,6).map(x=>x.f.path))+' أضف aria-label عربيًا يصف وظيفة كل زر يحتوي أيقونة فقط (مثل: aria-label="فتح القائمة"، "إغلاق"، "إضافة إلى السلة") دون تغيير شكل الأزرار.');
+  const nlk=B.map(f=>({f,m:f.links.filter(a=>a.href!==null&&!a.text).length})).filter(x=>x.m);
+  if(nlk.length)hit('linkname','a11y','medium','روابط بلا نص يصف وجهتها',nlk.slice(0,6).map(x=>x.f.path),'عدد الروابط: '+nlk.reduce((s,x)=>s+x.m,0),'لا يعرف المستخدم إلى أين يقوده الرابط، خصوصًا روابط الأيقونات (واتساب، إنستغرام…).','روابط تحتوي أيقونة فقط.','أضف aria-label لكل رابط أيقونة.','روابط مفهومة لقارئات الشاشة.','في الصفحات: '+plist(nlk.slice(0,6).map(x=>x.f.path))+' أضف aria-label لكل رابط لا يحتوي نصًا (مثل روابط أيقونات التواصل الاجتماعي) يصف وجهته، مثل aria-label="تواصل معنا عبر واتساب".');
+  const dead=B.map(f=>({f,m:f.links.filter(a=>a.href!==null&&/^(#|javascript:\s*(void\(0\))?;?)?$/i.test(a.href.trim()))})).filter(x=>x.m.length);
+  if(dead.length){const ex=[...new Set(dead.flatMap(x=>x.m.map(a=>a.text||'(بلا نص)')))].slice(0,6);
+    hit('deadlinks','ux','low','روابط لا تشير إلى وجهة فعلية (href="#")',dead.slice(0,6).map(x=>x.f.path),'أمثلة: '+ex.join('، ')+'. قد يكون بعضها يعمل عبر جافاسكربت؛ لم يُختبر النقر فعليًا.','إن لم تكن مبرمجة، فالنقر لا يفعل شيئًا ويظن الزائر أن الموقع معطل؛ وإن كانت أزرارًا فهي لا تعمل بلوحة المفاتيح كما يجب.','عناصر نائبة لم تُربط بصفحاتها، أو أزرار بُنيت كروابط.','اربط كل رابط بصفحته، وحوّل الأزرار البرمجية إلى <button>.','كل نقرة تؤدي إلى نتيجة متوقعة.','راجع الروابط ذات href="#" أو الفارغة في الصفحات: '+plist(dead.slice(0,6).map(x=>x.f.path))+' (منها: '+ex.join('، ')+'). اربط كل رابط بالصفحة أو القسم الصحيح، وإذا كان العنصر ينفّذ إجراءً (فتح نافذة، قائمة) فحوّله إلى <button type="button"> بنفس الشكل.')}
+  const bl=B.map(f=>({f,m:f.links.filter(a=>a.target==='_blank'&&!/noopener|noreferrer/.test(a.rel)).length})).filter(x=>x.m);
+  if(bl.length)hit('noopener','security','low','روابط تفتح في نافذة جديدة دون rel="noopener"',bl.slice(0,6).map(x=>x.f.path),'','في المتصفحات القديمة تستطيع الصفحة الخارجية التحكم في تبويب موقعك.','target="_blank" دون rel.','أضف rel="noopener noreferrer".','حماية إضافية للزوار.','أضف rel="noopener noreferrer" لكل رابط يحتوي target="_blank" في الموقع.');
+  const mx=F.filter(f=>f.mixed.length);
+  if(mx.length)hit('mixed','security','high','موارد غير مشفّرة (http) داخل صفحات https',L(mx),'أمثلة: '+mx.flatMap(f=>f.mixed).slice(0,4).join('، '),'المتصفح يحجب هذه الموارد أو يعرض تحذيرًا، فتختفي صور أو تتعطل وظائف.','روابط موارد مكتوبة بـ http://.','حوّل كل روابط الموارد إلى https://.','ظهور كامل للمحتوى دون تحذيرات.','حوّل كل روابط الصور والسكربتات والأنماط والإطارات المضمّنة التي تبدأ بـ http:// إلى https:// في الصفحات: '+plist(L(mx))+'. أمثلة: '+mx.flatMap(f=>f.mixed).slice(0,4).join('، ')+'.');
+  const noC=F.filter(f=>!f.canonical);
+  if(noC.length&&noC.length===F.length)hit('canonical','seo','low','لا يوجد رابط أساسي (canonical)',['كل الصفحات المفحوصة'],'','قد تفهرس محركات البحث نسخًا مكررة من الصفحة نفسها (مع ومن دون www أو معاملات).','غياب <link rel="canonical">.','أضف canonical لكل صفحة يشير إلى عنوانها الرسمي.','تركيز قوة الفهرسة على عنوان واحد.','أضف <link rel="canonical" href="العنوان الكامل الرسمي للصفحة"> في رأس كل صفحة، بحيث يشير إلى نسخة https الرسمية من الصفحة نفسها.');
+  const noO=F.filter(f=>!f.og);
+  if(noO.length&&noO.length===F.length)hit('og','seo','low','لا توجد بيانات المشاركة (Open Graph)',['كل الصفحات المفحوصة'],'','عند مشاركة الرابط في واتساب وتويتر يظهر دون صورة أو عنوان جذاب.','غياب وسوم og:title و og:image.','أضف وسوم Open Graph.','معاينة جذابة للروابط المشاركة.','أضف وسوم Open Graph في رأس كل صفحة: og:title و og:description و og:image (صورة 1200×630 تمثل الموقع) و og:url و og:type، و twitter:card بقيمة summary_large_image.');
+  if(F.length&&!F.some(f=>f.favicon))hit('favicon','design','low','لا توجد أيقونة للموقع (favicon)',['كل الصفحات المفحوصة'],'','يظهر الموقع في التبويبات والمفضلة بأيقونة عامة فيضعف حضور الهوية.','غياب <link rel="icon">.','أضف favicon بهوية الموقع.','حضور أوضح للعلامة في المتصفح.','أضف أيقونة للموقع (favicon) مستمدة من الشعار الحالي بصيغة SVG وPNG 32×32 و180×180 (apple-touch-icon)، واربطها في رأس كل الصفحات.');
+  const hb=F.filter(f=>f.headBlocking.length>1);
+  if(hb.length)hit('blocking','perf','medium','سكربتات تعيق عرض الصفحة',L(hb),'أمثلة: '+hb[0].headBlocking.slice(0,4).map(s=>(s||'').split('/').pop()).join('، '),'يرى الزائر شاشة بيضاء أطول قبل ظهور المحتوى.','سكربتات في <head> دون defer أو async.','أضف defer للسكربتات غير الضرورية للعرض الأول.','ظهور أسرع للمحتوى.','في رأس الصفحات: '+plist(L(hb))+' أضف الخاصية defer للسكربتات الخارجية التي لا يحتاجها العرض الأول ('+hb[0].headBlocking.slice(0,4).map(s=>(s||'').split('/').pop()).join('، ')+')، أو انقلها قبل نهاية <body>. تأكد أن ترتيب تنفيذها يبقى كما هو.');
+  const nd=B.filter(f=>f.imgs.filter(i=>!i.dim).length>3);
+  if(nd.length)hit('imgdim','perf','low','صور دون أبعاد محددة (تسبب قفز المحتوى)',L(nd),'','يقفز النص للأسفل أثناء تحميل الصور فيضغط الزائر على شيء لم يقصده.','الصور بلا width و height.','حدّد أبعاد الصور.','تحميل مستقر دون قفزات.','أضف الخاصيتين width و height (بالأبعاد الأصلية للصورة) لكل وسوم <img> في الصفحات: '+plist(L(nd))+'، مع الإبقاء على height:auto في CSS حتى تبقى متجاوبة.');
+  const nlz=B.filter(f=>f.imgs.length>8&&f.imgs.filter(i=>i.lazy).length===0);
+  if(nlz.length)hit('lazy','perf','low','الصور كلها تُحمّل دفعة واحدة',L(nlz),'','تستهلك الصفحة باقة الجوال وتتأخر في الظهور.','غياب loading="lazy" للصور أسفل الصفحة.','فعّل التحميل الكسول للصور البعيدة.','تحميل أولي أخف وأسرع.','أضف loading="lazy" لكل الصور التي لا تظهر في الشاشة الأولى في الصفحات: '+plist(L(nlz))+'، واترك صورة الواجهة الرئيسية دون lazy.');
+  const big=F.filter(f=>f.size>250000);
+  if(big.length)hit('bightml','perf','medium','حجم كود الصفحة كبير جدًا',L(big),big.map(f=>f.path+': '+Math.round(f.size/1024)+' ك.ب').slice(0,4).join(' · '),'بطء التحميل على الجوال وشبكات البيانات.','صور أو بيانات مضمّنة داخل HTML (base64) أو أكواد مكررة.','افصل الصور والبيانات المضمّنة إلى ملفات مستقلة.','صفحات أخف وأسرع.','قلّل حجم HTML في الصفحات: '+plist(L(big))+': انقل الصور المضمّنة بصيغة base64 إلى ملفات صور مستقلة بصيغة WebP، وانقل الأنماط والسكربتات المكررة إلى ملفات مشتركة.');
+  const thin=B.filter(f=>f.textLen<250&&f.status<400);
+  if(thin.length)hit('thin','content','low','صفحات بمحتوى نصي قليل جدًا',L(thin),'','الزائر ومحرك البحث لا يجدان ما يكفي لفهم الصفحة.','الصفحة تعتمد على الصور فقط أو لم تكتمل.','أضف نصًا يشرح الصفحة وقيمتها.','صفحات أوضح وأقوى في البحث.','في الصفحات: '+plist(L(thin))+' أضف فقرة تعريفية واضحة أسفل العنوان الرئيسي تشرح ما تقدمه الصفحة، ونصوصًا قصيرة توضيحية تحت الصور أو الأقسام، مع الحفاظ على التصميم الحالي.');
+  const em=B.filter(f=>f.ins.some(i=>i.type==='text'&&/mail|بريد|ايميل|إيميل/i.test(i.name+i.ph+i.lt)));
+  const tel=B.filter(f=>f.ins.some(i=>i.type==='text'&&/phone|mobile|tel|جوال|هاتف|رقم/i.test(i.name+i.ph+i.lt)));
+  if(em.length||tel.length)hit('inputtype','mobile','low','حقول البريد أو الجوال لا تستخدم النوع المناسب',[...new Set([...em,...tel].map(f=>f.path))].slice(0,6),'','على الجوال تظهر لوحة المفاتيح العادية بدل لوحة الأرقام أو لوحة البريد، فتصعب التعبئة.','الحقول من نوع text.','استخدم type="email" و type="tel".','تعبئة أسرع وأخطاء أقل على الجوال.','غيّر نوع حقول البريد الإلكتروني إلى type="email" وحقول رقم الجوال إلى type="tel" مع inputmode="numeric" و autocomplete المناسب (email، tel) في كل نماذج الموقع، دون تغيير منطق التحقق والإرسال.');
+  const br=ev.pages.filter(p=>p.status>=400);
+  if(br.length)hit('broken','ux','high','صفحات داخلية لا تعمل (خطأ '+br[0].status+')',br.slice(0,6).map(p=>pathOf(p.url)),br.slice(0,6).map(p=>pathOf(p.url)+' → '+p.status).join(' · '),'الزائر يصل إلى صفحة خطأ من رابط داخل موقعك فيفقد الثقة ويغادر.','روابط تشير إلى صفحات حُذفت أو تغيّر مسارها.','أصلح الروابط أو أعد توجيهها.','تنقّل بلا طرق مسدودة.','الصفحات التالية تعيد خطأ رغم وجود روابط إليها داخل موقعي: '+br.slice(0,6).map(p=>pathOf(p.url)+' ('+p.status+')').join('، ')+'. إما أنشئ هذه الصفحات، أو عدّل الروابط لتشير إلى المسارات الصحيحة، أو أضف إعادة توجيه 301 إلى أقرب صفحة بديلة. وأضف صفحة 404 مخصصة بتصميم الموقع فيها رابط للرئيسية والبحث.');
+  const h=ev.headers;
+  if(h&&/^https:/i.test(site)){const miss=[];if(!h.hsts)miss.push('Strict-Transport-Security');if(!h.xcto)miss.push('X-Content-Type-Options');if(!h.xfo)miss.push('X-Frame-Options أو frame-ancestors');if(!h.csp)miss.push('Content-Security-Policy');
+    if(miss.length>=2)hit('headers','security','low','ترويسات أمان أساسية غير مفعّلة',['الخادم'],'الناقص: '+miss.join('، '),'الموقع أقل حماية من هجمات مثل تضمينه داخل مواقع أخرى (clickjacking) أو حقن السكربتات.','إعدادات الاستضافة الافتراضية لا تضيف هذه الترويسات.','أضف الترويسات في إعدادات الاستضافة.','طبقة حماية إضافية دون تغيير في الشكل.','أضف ترويسات الأمان التالية لكل استجابات الموقع عبر إعدادات الاستضافة (مثل ملف _headers في Netlify أو vercel.json): '+miss.join('، ')+'. ابدأ بـ Content-Security-Policy في وضع Report-Only حتى لا تتعطل السكربتات الخارجية المستخدمة حاليًا.')}
+  return {out,good}}
+function liveChecks(lives,out){
+  lives.forEach(lv=>{const m=lv.w<=600,pg=[pathOf(lv.url)],k=pathOf(lv.url);
+    if(lv.overflow)out.push({key:'lv:overflow:'+k,src:'live',cat:m?'mobile':'ux',sev:m?'high':'medium',title:'الصفحة أعرض من الشاشة (تمرير أفقي)',pages:pg,detail:'قِيس على جهاز بعرض '+lv.w+'px.','impact':'يتحرك المحتوى يمينًا ويسارًا أثناء التمرير، وتُقص أجزاء من الصفحة.','cause':'عنصر بعرض ثابت أو صورة أو جدول أعرض من الشاشة، أو هوامش سالبة.','fix':'حدّد العنصر المتجاوز واجعل عرضه مرنًا.','expected':'صفحة ثابتة لا تتحرك أفقيًا.',prompt:'في صفحة '+k+' من موقعي يظهر تمرير أفقي على شاشة بعرض '+lv.w+'px. ابحث عن العنصر الذي يتجاوز عرض الشاشة (عرض ثابت بالبكسل، صورة دون max-width، جدول، أو هوامش سالبة) واجعله مرنًا: max-width:100% للصور، و overflow-x:auto للجداول، واستبدل العروض الثابتة بنسب أو minmax. لا تضف overflow-x:hidden على body كحل مؤقت.'+KEEP});
+    if(m&&lv.smallTaps>=5)out.push({key:'lv:taps:'+k,src:'live',cat:'mobile',sev:'medium',title:'أزرار وروابط صغيرة يصعب لمسها',pages:pg,detail:lv.smallTaps+' عنصرًا تفاعليًا أصغر من 32px في أحد بعديه.','impact':'الزائر يضغط العنصر الخطأ أو يحتاج لعدة محاولات.','cause':'حشوة (padding) صغيرة حول الأيقونات والروابط.','fix':'اجعل مساحة اللمس 44×44px على الأقل.','expected':'تفاعل مريح ودقيق بالإصبع.',prompt:'في صفحة '+k+' اجعل مساحة اللمس لكل زر ورابط وأيقونة تفاعلية 44×44px على الأقل على الجوال (بزيادة padding أو min-height دون تكبير الأيقونة نفسها)، مع مسافة 8px على الأقل بين العناصر المتجاورة.'+KEEP});
+    if(lv.tinyText>=10)out.push({key:'lv:tiny:'+k,src:'live',cat:'a11y',sev:'medium',title:'نصوص بخط صغير جدًا (أقل من 12px)',pages:pg,detail:lv.tinyText+' عنصرًا نصيًا.','impact':'صعوبة القراءة خصوصًا على الجوال ولكبار السن.','cause':'أحجام خطوط ثابتة صغيرة للتفاصيل والملاحظات.','fix':'اجعل أصغر نص 13px والنص الأساسي 16px.','expected':'قراءة مريحة دون تكبير.',prompt:'في صفحة '+k+' ارفع أحجام الخطوط الصغيرة: اجعل النص الأساسي 16px، وأصغر نص (الملاحظات، التسميات، التذييل) لا يقل عن 13px، مع ارتفاع سطر 1.6 للنص العربي.'+KEEP});
+    if(lv.brokenImgs>0)out.push({key:'lv:img:'+k,src:'live',cat:'ux',sev:'high',title:'صور لا تظهر (روابط صور معطلة)',pages:pg,detail:lv.brokenImgs+' صورة فشل تحميلها.','impact':'تظهر مربعات فارغة أو أيقونة صورة مكسورة فيبدو الموقع غير مكتمل.','cause':'مسار الصورة خاطئ أو الصورة حُذفت من التخزين.','fix':'صحّح مسارات الصور أو أعد رفعها.','expected':'ظهور كامل للصور.',prompt:'في صفحة '+k+' توجد '+lv.brokenImgs+' صورة لا تُحمّل. تحقق من مسار كل صورة في الصفحة، وأعد رفع المفقود منها أو صحّح المسار، وأضف صورة بديلة افتراضية تظهر عند فشل التحميل (onerror) بدل الأيقونة المكسورة.'+KEEP});
+  })}
+function parsePSI(j){const l=j&&(j.lighthouseResult||j);if(!l||!l.categories||!l.audits)return null;
+  const cs=k=>l.categories[k]&&typeof l.categories[k].score==='number'?Math.round(l.categories[k].score*100):null;
+  const a=l.audits,mv=id=>a[id]&&a[id].displayValue||'';const map={};
+  Object.entries(l.categories).forEach(([k,c])=>(c.auditRefs||[]).forEach(r=>{if(!map[r.id])map[r.id]={k,w:r.weight||0}}));
+  const metric=/^(largest-contentful-paint|first-contentful-paint|speed-index|total-blocking-time|cumulative-layout-shift|interactive|max-potential-fid)$/;
+  const fails=Object.values(a).filter(x=>typeof x.score==='number'&&x.score<0.9&&x.scoreDisplayMode!=='informative'&&x.scoreDisplayMode!=='manual'&&!metric.test(x.id)&&map[x.id]).map(x=>({id:x.id,title:x.title,score:x.score,dv:x.displayValue||'',desc:(x.description||'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s+/g,' ').slice(0,240),k:map[x.id].k,w:map[x.id].w}));
+  fails.sort((x,y)=>x.score-y.score||y.w-x.w);
+  return{url:l.finalUrl||l.requestedUrl||'',perf:cs('performance'),a11y:cs('accessibility'),seo:cs('seo'),bp:cs('best-practices'),metrics:{lcp:mv('largest-contentful-paint'),fcp:mv('first-contentful-paint'),cls:mv('cumulative-layout-shift'),tbt:mv('total-blocking-time'),si:mv('speed-index')},fails:fails.slice(0,14)}}
+function psiIssues(lh,out){const cm={performance:'perf',accessibility:'a11y',seo:'seo','best-practices':'security'};const pg=[lh.url?pathOf(lh.url):'/'];
+  lh.fails.forEach(f=>{const cat=cm[f.k]||'perf';const sev=f.score<0.5?(cat==='perf'&&f.w>=3?'high':'medium'):'low';
+    out.push({key:'lh:'+f.id,src:'lh',cat,sev,title:f.title+(f.dv?' ('+f.dv+')':''),pages:pg,detail:'تدقيق Lighthouse: '+f.id,impact:cat==='perf'?'يبطئ ظهور الصفحة أو استجابتها على الجوال.':cat==='a11y'?'يصعّب استخدام الموقع على ذوي الإعاقة ومستخدمي قارئات الشاشة.':cat==='seo'?'يضعف فهم محركات البحث للصفحة.':'يقلل موثوقية الموقع وأمانه.',cause:f.desc||'رصدته أداة Lighthouse من Google.',fix:'عالج البند كما يصفه Lighthouse أدناه.',expected:'ارتفاع درجة محور «'+CATS[cat][0]+'» في Lighthouse.',prompt:'رصد تقرير Google Lighthouse (جوال) لصفحة '+pg[0]+' في موقعي هذه المشكلة: «'+f.title+'»'+(f.dv?' — القيمة الحالية: '+f.dv:'')+'. الشرح: '+(f.desc||'')+'\nعالج هذه المشكلة تحديدًا في الكود، واذكر الملفات والعناصر التي عدّلتها.'+KEEP})})}
+
+/* ---------- الذكاء الاصطناعي ---------- */
+function aiPrompt(p,F,lh,ev,auto,prev){
+  const data={url:p.url,pages:F.slice(0,10).map(f=>({path:f.path,status:f.status,title:f.title,description:f.desc,headings:f.heads.slice(0,14).map(h=>'h'+h.l+': '+h.t),navigation:f.nav,buttons:[...new Set(f.btns.map(b=>b.text).filter(Boolean))].slice(0,15),forms:f.forms,fields:f.ins.slice(0,12).map(i=>i.type+(i.lt?' «'+i.lt+'»':i.ph?' ('+i.ph+')':'')),images:f.imgs.length,jsRendered:f.spa,text:f.text.slice(0,1500)})),
+    measured:{lighthouse:lh?{performance:lh.perf,accessibility:lh.a11y,seo:lh.seo,bestPractices:lh.bp,metrics:lh.metrics}:null,device:ev.perf,live:ev.lives},
+    autoFindings:auto.map(i=>i.title),previousIssues:prev?prev.issues.filter(i=>i.src==='ai').map(i=>({key:i.key.replace(/^ai:/,''),title:i.title})):[]};
+  return `أنت «مِرآة»: مستشار تقني ومصمم ومحلل جودة مواقع خبير. حلّل المنصة التالية اعتمادًا فقط على البيانات المرفقة${ev.images.length?' ولقطات الشاشة المرفقة ('+ev.images.length+'، أولها لقطة الجوال ثم سطح المكتب من Google Lighthouse ثم أي لقطات رفعها المالك)':''}.
+قواعد صارمة:
+- افهم طبيعة الموقع والغرض منه أولًا، وخصّص التحليل بحسب نوعه.
+- لا تختلق مشاكل لزيادة العدد. كل ملاحظة يجب أن تستند إلى دليل ظاهر في البيانات، مع ذكر الصفحة.
+- فرّق بين الخطأ الفعلي والاختيار التصميمي المقبول؛ الاختيارات الذوقية ليست أخطاء.
+- لا تكرر المشكلات التقنية المرصودة آليًا (autoFindings). ركّز على: التصميم والهوية، تجربة المستخدم وترتيب الصفحات والتنقل، وضوح المحتوى وتنظيمه، الأزرار والنماذج والوظائف كما تظهر في البنية، ومدى خدمة الموقع لهدفه.
+- ${ev.images.length?'قيّم التصميم البصري من لقطات الشاشة فقط.':'لا توجد لقطات شاشة: لا تحكم على الألوان والجماليات؛ اجعل scores.design = null واذكر ذلك في untested.'}
+- الصفحات ذات jsRendered=true يُبنى محتواها بالجافاسكربت ولم يظهر نصها؛ لا تحكم على محتواها.
+- لا تدّعِ أنك اختبرت النقر أو إرسال النماذج؛ أنت ترى البنية فقط. اذكر ما تعذّر الحكم عليه في untested.
+- البرومت لكل مشكلة: بالعربية، موجّه لمنصة بناء مواقع بالذكاء الاصطناعي، محدد ومباشر (الصفحة، العنصر، التغيير المطلوب بالتفصيل، وما يجب ألا يتغير)، من 3 إلى 7 جمل، قابل للتنفيذ دون أسئلة.
+- إن كانت مشكلة ما موجودة في previousIssues وما زالت قائمة فأعد استخدام مفتاحها key نفسه.
+- عدد المشكلات بقدر ما هو موجود فعلًا (من 0 إلى 12). الدرجات من 0 إلى 100، أو null إن لم تتوفر أدلة كافية.
+أعد JSON فقط بهذا الشكل:
+{"siteType":"نوع الموقع بكلمات قليلة","purpose":"الغرض","summary":"ملخص شامل من 3 إلى 5 جمل","scores":{"design":0,"ux":0,"content":0,"mobile":0},"strengths":[{"title":"","why":"","leverage":"كيف يُستفاد منها أكثر"}],"issues":[{"key":"short-english-kebab-key","title":"","category":"design|ux|content|mobile","severity":"critical|high|medium|low","pages":["/path"],"impact":"الأثر على المستخدم","cause":"السبب المحتمل","fix":"الحل المقترح","expected":"النتيجة المتوقعة","prompt":"برومت التنفيذ"}],"opportunities":[{"title":"","detail":"","prompt":""}],"untested":[""]}
+البيانات:
+${JSON.stringify(data)}`}
+function normAI(j){if(!j||typeof j!=='object'||Array.isArray(j))return null;
+  const s=(x,n)=>typeof x==='string'?x.slice(0,n||1800):'';const sc=x=>typeof x==='number'&&x>=0&&x<=100?Math.round(x):null;
+  const sev=x=>SEV[x]?x:'medium';const cat=x=>CATS[x]?x:'ux';const arr=x=>Array.isArray(x)?x:[];
+  return{siteType:s(j.siteType,80),purpose:s(j.purpose,300),summary:s(j.summary,1400),scores:{design:sc(j.scores&&j.scores.design),ux:sc(j.scores&&j.scores.ux),content:sc(j.scores&&j.scores.content),mobile:sc(j.scores&&j.scores.mobile)},
+    strengths:arr(j.strengths).slice(0,10).map(x=>({title:s(x&&x.title,140),why:s(x&&x.why,500),leverage:s(x&&x.leverage,500)})).filter(x=>x.title),
+    issues:arr(j.issues).slice(0,14).map(x=>{let k=String(x&&x.key||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50);if(!k)k=uid();return{key:'ai:'+k,src:'ai',cat:cat(x&&x.category),sev:sev(x&&x.severity),title:s(x&&x.title,160),pages:arr(x&&x.pages).slice(0,8).map(v=>String(v).slice(0,80)),impact:s(x&&x.impact,600),cause:s(x&&x.cause,600),fix:s(x&&x.fix,800),expected:s(x&&x.expected,500),prompt:s(x&&x.prompt,2400),detail:''}}).filter(x=>x.title&&x.prompt),
+    opps:arr(j.opportunities).slice(0,8).map(x=>({title:s(x&&x.title,140),detail:s(x&&x.detail,600),prompt:s(x&&x.prompt,2000)})).filter(x=>x.title),
+    untested:arr(j.untested).slice(0,8).map(x=>s(x,300)).filter(Boolean)}}
+
+/* ---------- التحليل ---------- */
+function step(t){S.progress.push(t);drawProg()}
+function drawProg(){const o=$('#prog');if(o)o.innerHTML=S.progress.map((x,i)=>`<li class="${i<S.progress.length-1||!S.busy?'done':'now'}">${esc(x)}</li>`).join('')}
+const pen=list=>Math.max(0,100-list.reduce((s,i)=>s+({critical:35,high:18,medium:8,low:3}[i.sev]||0),0));
+const avg=v=>{const x=v.filter(n=>typeof n==='number');return x.length?Math.round(x.reduce((a,b)=>a+b,0)/x.length):null};
+async function runAnalysis(){
+  const p=cur();if(!p||S.busy)return;const ev=newEv();S.ev=ev;S.busy=true;S.progress=[];S.collecting=true;S.cmp=null;runCtl=new AbortController();const sig=runCtl.signal;render();
+  {const c=$('#collector');if(c)c.scrollIntoView({behavior:'smooth'})}
+  try{
+    await gather(p,ev,sig);
+    step('قراءة '+ev.pages.filter(x=>x.html&&!(x.status>=400)).length+' صفحة وتحليل بنيتها');await new Promise(r=>setTimeout(r,30));
+    const F=ev.pages.filter(x=>x.html&&!(x.status>=400)).map(facts);
+    step('تشغيل الفحوص الآلية');
+    const {out:issues,good}=F.length?runChecks(F,p.url,ev):{out:[],good:[]};
+    liveChecks(ev.lives,issues);
+    const lh=ev.psi?parsePSI(ev.psi):null;if(lh)psiIssues(lh,issues);
+    if(lh){if(lh.perf>=90)good.push({title:'أداء ممتاز على الجوال حسب Lighthouse ('+lh.perf+')',why:'الصفحة تظهر وتستجيب بسرعة.',leverage:'حافظ على ذلك عند إضافة صور أو سكربتات جديدة: ضغط الصور وتأجيل السكربتات.'});if(lh.a11y>=90)good.push({title:'سهولة وصول عالية حسب Lighthouse ('+lh.a11y+')',why:'معظم معايير الوصول الأساسية مستوفاة.',leverage:'اختبر الموقع بقارئ شاشة فعلي لإكمال الصورة.'})}
+    ev.lives.forEach(lv=>{if(lv.w<=600&&!lv.overflow)good.push({title:'لا يوجد تمرير أفقي على الجوال ('+pathOf(lv.url)+')',why:'قِيس فعليًا على جهاز بعرض '+lv.w+'px.',leverage:'اختبر بقية الصفحات المهمة بالطريقة نفسها.'})});
+    const prev=p.reports[p.reports.length-1]||null;let ai=null,aiErr='';
+    if(F.length||ev.images.length){
+      step('التحليل العميق بالذكاء الاصطناعي: طبيعة الموقع والتصميم والتجربة والمحتوى (حتى دقيقتين)');
+      try{ai=normAI(await aiCall(aiPrompt(p,F,lh,ev,issues,prev),ev.images.slice(0,6),sig))}
+      catch(e){if(e&&e.name==='AbortError')throw e;const m=String((e&&e.code)||'')+' '+String((e&&e.message)||'');aiErr=/missing_key/.test(m)?'لم يُضبط مفتاح الذكاء الاصطناعي (GEMINI_KEY) في إعدادات Netlify.':/429|RESOURCE_EXHAUSTED/.test(m)?'حصة الذكاء الاصطناعي المجانية انتهت مؤقتًا؛ أعد التحليل بعد قليل.':'تعذّر التحليل بالذكاء الاصطناعي هذه المرة.'}}
+    step('حساب الدرجات وكتابة التقرير');
+    const all=issues.concat(ai?ai.issues:[]).sort((a,b)=>SO[a.sev]-SO[b.sev]);
+    const by=k=>issues.filter(i=>i.cat===k);const hasF=F.length>0,hasLive=ev.lives.length>0;
+    const cats={};const set=(k,vals,src)=>{const v=avg(vals);cats[k]={score:v,src:v==null?'':src.filter((x,i)=>typeof vals[i]==='number').join(' + ')}};
+    set('a11y',[hasF?pen(by('a11y')):null,lh?lh.a11y:null],['فحص آلي','Lighthouse']);
+    set('seo',[hasF?pen(by('seo')):null,lh?lh.seo:null],['فحص آلي','Lighthouse']);
+    set('security',[hasF?pen(by('security')):null,lh?lh.bp:null],['فحص آلي','Lighthouse']);
+    set('mobile',[hasF?pen(by('mobile')):null,ai&&ev.images.length?ai.scores.mobile:null],['فحص آلي','ذكاء اصطناعي']);
+    const dl=ev.perf&&ev.perf.load?Math.max(10,Math.min(96,Math.round(96-(ev.perf.load-1500)/70))):null;
+    set('perf',[lh?lh.perf:dl],[lh?'Lighthouse':'توقيت التحميل على جهازك']);
+    set('ux',[hasF?pen(by('ux')):null,ai?ai.scores.ux:null],['فحص آلي','ذكاء اصطناعي']);
+    set('design',[ai?ai.scores.design:null,null],['ذكاء اصطناعي']);
+    set('content',[ai?ai.scores.content:null],['ذكاء اصطناعي']);
+    if(cats.content.score!=null&&hasF)cats.content.score=Math.min(cats.content.score,pen(by('content')));
+    let wsum=0,tot=0;Object.entries(cats).forEach(([k,c])=>{if(c.score!=null){wsum+=CATS[k][1];tot+=c.score*CATS[k][1]}});
+    const score=wsum?Math.round(tot/wsum):null;const covered=Object.values(cats).filter(c=>c.score!=null).length;
+    const cnt={critical:0,high:0,medium:0,low:0};all.forEach(i=>cnt[i.sev]++);
+    const ranked=Object.entries(cats).filter(([,c])=>c.score!=null).sort((a,b)=>b[1].score-a[1].score);
+    const autoSum=(F.length?`فُحصت ${F.length} صفحة${lh?' مع تقرير Lighthouse للجوال':''}${hasLive?' وقياس حي على الجهاز':''}.`:`اعتمد التحليل على تقرير Google Lighthouse للجوال${ev.images.length?' ولقطات الشاشة':''}.`)+` رُصدت ${all.length} ملاحظة: ${cnt.critical} حرجة، ${cnt.high} مرتفعة، ${cnt.medium} متوسطة، ${cnt.low} منخفضة.`+(ranked.length?` أقوى المحاور ${CATS[ranked[0][0]][0]} (${ranked[0][1].score})، وأضعفها ${CATS[ranked[ranked.length-1][0]][0]} (${ranked[ranked.length-1][1].score}).`:'');
+    const sources=[];if(F.length)sources.push(F.length+' صفحة HTML');if(lh)sources.push('Google Lighthouse');if(hasLive)sources.push('قياس حي');if(ev.images.length)sources.push(ev.images.length+' لقطة شاشة');if(ai)sources.push('تحليل بالذكاء الاصطناعي');
+    const checked=[];if(F.length)checked.push(F.length+' صفحة: الوسوم الأساسية، العناوين، الصور، الروابط، الأزرار، النماذج، الموارد غير المشفّرة، والمفاتيح المكشوفة');if(ev.headers)checked.push('ترويسات الأمان في استجابة الخادم');if(lh)checked.push('Google Lighthouse للجوال: الأداء، سهولة الوصول، SEO، أفضل الممارسات');ev.lives.forEach(lv=>checked.push('قياس حي لصفحة '+pathOf(lv.url)+' على جهاز بعرض '+lv.w+'px: التمرير الأفقي، أهداف اللمس، أحجام الخط، الصور المعطلة'));if(ev.perf&&ev.perf.load)checked.push('توقيت التحميل الفعلي على جهازك');if(ev.images.length&&ai)checked.push('التصميم البصري من '+ev.images.length+' لقطة شاشة');if(ai)checked.push('مراجعة الذكاء الاصطناعي لطبيعة الموقع والتجربة والمحتوى');
+    const untested=['الوظائف التي تتطلب تفاعلًا فعليًا (إرسال النماذج، تسجيل الدخول، الدفع، السلة) لم تُنفَّذ؛ فُحصت بنيتها في الكود فقط.','الصفحات التي تتطلب تسجيل الدخول لا تظهر للأداة.'];
+    if(!lh)untested.push('الأداء وسهولة الوصول وفق Google Lighthouse: '+(ev.psiErr||'لم يتوفر التقرير')+'.');
+    if(!ai)untested.push('التصميم والهوية البصرية وتجربة المستخدم ووضوح المحتوى: تحتاج التحليل بالذكاء الاصطناعي'+(aiErr?' — '+aiErr:'')+'.');
+    else if(!ev.images.length)untested.push('الألوان والجماليات البصرية: تحتاج لقطات شاشة.');
+    const spa=F.filter(f=>f.spa);if(spa.length)untested.push('صفحات يُبنى محتواها بالجافاسكربت ولم يظهر محتواها للأداة: '+spa.slice(0,6).map(f=>f.path).join('، ')+'. قُيّمت الواجهة الرئيسية من لقطات Lighthouse؛ ارفع لقطات شاشة للصفحات الأخرى في «إضافات اختيارية» لتقييمها.');
+    const fail=ev.pages.filter(x=>x.status===0);if(fail.length)untested.push('تعذّر جلب: '+fail.slice(0,5).map(x=>pathOf(x.url)).join('، '));
+    if(ai)ai.untested.forEach(u=>untested.push(u));
+    const met={};if(lh)Object.assign(met,{src:'lh',...lh.metrics});else if(ev.perf)Object.assign(met,{src:'dev',load:ev.perf.load,ttfb:ev.perf.ttfb,lcp:ev.perf.lcp,cls:ev.perf.cls,res:ev.perf.resources});
+    const r={id:uid(),at:Date.now(),url:p.url,pagesCount:F.length,sources,siteType:ai&&ai.siteType||'',purpose:ai&&ai.purpose||'',summary:(ai&&ai.summary?ai.summary+' ':'')+autoSum,score,level:lvl(score),partial:covered<5,cats,strengths:(ai?ai.strengths:[]).concat(good).slice(0,14),issues:all,opps:ai?ai.opps:[],checked,untested,metrics:met,shots:ev.shots||null,pagesList:ev.pages.map(x=>({url:x.url,status:x.status,spa:F.some(f=>f.url===x.url&&f.spa)})).slice(0,30),aiErr};
+    p.reports.push(r);p.updated=Date.now();p.reports.slice(0,-2).forEach(x=>{delete x.shots});
+    while(p.reports.length>10){const o=p.reports.shift();dropDoc('r_'+o.id)}
+    saveProject(p);saveReport(p,r);
+    S.collecting=false;S.ev=newEv();S.rid=r.id;S.filter='all';S.cmp=null;
+    if(aiErr)toast(aiErr);
+  }catch(e){if(e&&e.name==='AbortError')toast('أُوقف التحليل.');else{console.error(e);toast(e&&e.message||'حدث خطأ أثناء التحليل')}}
+  S.busy=false;runCtl=null;render();const rp=$('#report');if(rp)rp.scrollIntoView({behavior:'smooth'})}
+
+/* ---------- الصور المرفوعة ---------- */
+async function addFiles(files){for(const f of files){if(!/^image\//.test(f.type))continue;if(S.uploads.length>=4){toast('الحد الأقصى ٤ صور');break}const o=await fileToImg(f);if(o)S.uploads.push(o);else toast('تعذّرت قراءة '+f.name)}render()}
+
+/* ---------- البرومت الشامل ---------- */
+function masterPrompt(p,r){const g={critical:[],high:[],medium:[],low:[]};r.issues.forEach(i=>g[i.sev].push(i));let n=0;
+  const keep=r.strengths.slice(0,8).map(s=>'- '+s.title).join('\n');
+  let t=`أعمل على تطوير موقعي ${p.url}${r.siteType?' ('+r.siteType+')':''}. نفّذ التعديلات التالية بالترتيب، دون حذف أي ميزة قائمة أو تغيير أي وظيفة تعمل بشكل سليم.\n\n## ما يجب الإبقاء عليه كما هو\n${keep?keep+'\n':''}- جميع الصفحات الحالية ومساراتها وروابطها، والنماذج ومنطق إرسالها، والمحتوى النصي، والهوية البصرية (الألوان والخطوط والشعار)، ما لم يُطلب تغييرها صراحة أدناه.\n\n## التعديلات المطلوبة حسب الأولوية\n`;
+  ['critical','high','medium','low'].forEach(k=>{if(!g[k].length)return;t+=`\n### أولوية ${SEV[k]}\n`;g[k].forEach(i=>{n++;t+=`${n}. ${i.title}${i.pages&&i.pages.length?' — الصفحات: '+i.pages.join('، '):''}\n   المطلوب: ${i.fix}\n   ${i.prompt.replace(KEEP,'').replace(/\n+/g,' ').trim()}\n   النتيجة المتوقعة: ${i.expected}\n`})});
+  if(r.opps.length){t+='\n## تحسينات إضافية (بعد إنهاء ما سبق)\n';r.opps.forEach(o=>{t+=`- ${o.title}: ${o.detail}\n`})}
+  t+=`\n## قيود التنفيذ\n- عدّل فقط ما ذُكر أعلاه، ولا تُعِد بناء الصفحات من الصفر.\n- لا تغيّر أسماء المسارات أو الروابط الحالية، ولا تحذف أي قسم أو زر.\n- حافظ على دعم العربية واتجاه RTL في كل تعديل.\n- اختبر كل تعديل على شاشة جوال بعرض 360px وعلى سطح المكتب.\n\n## معايير القبول\n- كل بند أعلاه منفّذ ويمكن التحقق منه.\n- لا توجد وظيفة كانت تعمل وتوقفت.\n- عند الانتهاء، اكتب قائمة بما عدّلته في كل صفحة أو ملف، وأي بند تعذّر تنفيذه وسببه.`;
+  return t}
+
+/* ---------- العرض ---------- */
+function vHome(){const ps=S.projects;
+  return `<section class="hero band"><div class="wrap heroin"><div>
+  <h1>ضع رابط منصتك، وانظر إليها كما يراها زوّارها.</h1>
+  <p class="lead">مِرآة تفحص صفحات موقعك، وتكشف نقاط القوة والضعف، ثم تكتب لك برومتات جاهزة لإصلاح كل مشكلة في منصة إنشاء موقعك.</p>
+  <form id="urlf" class="urlf" novalidate><label for="url" class="sr">رابط الموقع</label><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" dir="ltr"><button class="btn gold lg">ابدأ التحليل</button></form>
+  <p class="trio">حلّل | اكتشف | طوّر</p></div>
+  <svg class="lens" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="cl"><ellipse cx="200" cy="200" rx="128" ry="160"/></clipPath><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4072"/><stop offset="1" stop-color="#14254a"/></linearGradient></defs>
+  <ellipse cx="200" cy="200" rx="150" ry="182" fill="none" stroke="#c6a15b" stroke-width="3"/><ellipse cx="200" cy="200" rx="140" ry="172" fill="none" stroke="#c6a15b" stroke-opacity=".35"/>
+  <ellipse cx="200" cy="200" rx="128" ry="160" fill="url(#gl)"/>
+  <g clip-path="url(#cl)" fill="#ffffff"><rect x="110" y="88" width="180" height="14" rx="7" opacity=".85"/><rect x="110" y="114" width="120" height="8" rx="4" opacity=".4"/><rect x="110" y="138" width="180" height="70" rx="10" opacity=".14"/><rect x="110" y="220" width="84" height="56" rx="8" opacity=".14"/><rect x="206" y="220" width="84" height="56" rx="8" opacity=".14"/><rect x="110" y="288" width="150" height="8" rx="4" opacity=".3"/><rect x="110" y="304" width="110" height="8" rx="4" opacity=".3"/><rect x="236" y="232" width="40" height="14" rx="7" fill="#c6a15b" opacity=".9"/>
+  <g class="scan"><rect x="60" y="196" width="280" height="3" fill="#c6a15b"/><rect x="60" y="160" width="280" height="36" fill="#c6a15b" opacity=".08"/></g></g>
+  <path d="M120 120 Q160 90 210 92" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="186" y="378" width="28" height="10" rx="3" fill="#c6a15b"/></svg>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="sechead"><h2>مشاريعك</h2><span class="muted">${ps.length} مشروع</span></div>
+  ${ps.length?`<div class="pgrid">${ps.map(p=>{const r=p.reports[p.reports.length-1];return `<article class="card pcard"><div class="pc-top">${ring(r?r.score:null,64)}<div><h3>${esc(p.name)}</h3><p class="host" dir="ltr">${esc(hostOf(p.url))}</p></div></div><p class="meta">${p.reports.length} تحليل${r?' · آخر تحليل '+esc(fmt(r.at))+' · '+esc(r.level):' · لم يُحلَّل بعد'}</p><div class="row"><button class="btn sm gold" data-act="open" data-id="${esc(p.id)}">فتح</button><button class="btn sm" data-act="reopen" data-id="${esc(p.id)}">إعادة التحليل</button><button class="btn sm ghost" data-act="rename" data-id="${esc(p.id)}">تسمية</button><button class="btn sm ghost danger" data-act="del" data-id="${esc(p.id)}">حذف</button></div></article>`}).join('')}</div>`
+  :`<div class="card empty"><h3>لا توجد مشاريع بعد</h3><p class="muted">أدخل رابط موقعك في الأعلى لإنشاء أول مشروع. يُحفظ كل موقع كمشروع مستقل مع سجل تحليلاته.</p></div>`}
+  <div class="how" style="margin-top:28px"><div class="card"><b>١. حلّل</b><p class="muted">أداة صغيرة تعمل على موقعك تجمع صفحاته وتقيسها على جهازك، مع تقرير Google PageSpeed.</p></div><div class="card"><b>٢. اكتشف</b><p class="muted">درجة من 100 لثمانية محاور، ونقاط القوة والضعف مرتبة حسب الأولوية، وما تعذّر فحصه.</p></div><div class="card"><b>٣. طوّر</b><p class="muted">برومت جاهز لكل مشكلة، وبرومت شامل بزر «طوّر منصتي»، ثم مقارنة قبل وبعد.</p></div></div>
+  </div></section>`}
+function vProject(p){const r=p.reports.find(x=>x.id===S.rid)||p.reports[p.reports.length-1];
+  let body='';if(S.collecting)body+=vCollector(p);
+  if(S.cmp){const a=p.reports.find(x=>x.id===S.cmp[0]),b=p.reports.find(x=>x.id===S.cmp[1]);if(a&&b)body+=vCompare(a,b)}
+  else if(r&&!S.busy)body+=vReport(p,r);
+  if(!r&&!S.collecting)body+=`<section class="band"><div class="wrap card empty"><h3>لم يُحلَّل هذا الموقع بعد</h3><button class="btn gold" data-act="collect">تحليل جديد</button></div></section>`;
+  return `<section class="band phead"><div class="wrap"><button class="link" data-act="home">→ كل المشاريع</button><div class="ph"><div><h1>${esc(p.name)}</h1><a href="${esc(/^https?:/i.test(p.url)?p.url:'#')}" dir="ltr" target="_blank" rel="noopener">${esc(p.url)}</a></div><div class="row">${S.collecting?'':`<button class="btn gold" data-act="collect">${p.reports.length?'إعادة التحليل':'تحليل جديد'}</button>`}<button class="btn ghost" data-act="rename" data-id="${esc(p.id)}">تعديل الاسم</button><button class="btn ghost danger" data-act="del" data-id="${esc(p.id)}">حذف المشروع</button></div></div></div></section>`+body+(p.reports.length?vHistory(p,r):'')}
+function vCollector(p){
+  return `<section class="band" id="collector"><div class="wrap"><div class="card wiz">
+  <div class="chead"><h2>${S.busy?'جارٍ تحليل':'تحليل'} <span dir="ltr">${esc(hostOf(p.url))}</span></h2>${!S.busy&&p.reports.length?'<button class="btn ghost sm" data-act="cancel">إلغاء</button>':''}</div>
+  ${S.busy?`<p class="muted">تزور مِرآة صفحات موقعك وتقيسها وتحللها الآن. يستغرق ذلك عادة من دقيقة إلى ثلاث دقائق؛ أبقِ الصفحة مفتوحة.</p>`:`<p class="muted">ستزور مِرآة موقعك وتحلله تلقائيًا. الإضافات أدناه اختيارية.</p>
+  <details class="adv" ${S.uploads.length||S.extra.length?'open':''}><summary>إضافات اختيارية</summary>
+   <label for="extra" class="lbl">روابط صفحات إضافية (رابط في كل سطر)</label><textarea id="extra" dir="ltr" rows="3" spellcheck="false">${esc(S.extra.join('\n'))}</textarea>
+   <p class="lbl">لقطات شاشة لصفحات أخرى، أو لصفحات تتطلب تسجيل الدخول (حتى ٤)</p><label class="file btn sm">رفع صور<input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp"></label>
+   ${S.uploads.length?`<div class="evs">${S.uploads.map((u,i)=>`<span class="chip">صورة ${i+1}<button data-act="rmup" data-i="${i}" aria-label="إزالة الصورة">✕</button></span>`).join('')}</div>`:''}
+  </details>`}
+  <div class="row go">${S.busy?`<button class="btn ghost" data-act="stop">إيقاف التحليل</button>`:`<button class="btn gold lg wide" data-act="run">ابدأ التحليل</button>`}</div>
+  <ol id="prog" class="prog">${S.progress.map((x,i)=>`<li class="${i<S.progress.length-1||!S.busy?'done':'now'}">${esc(x)}</li>`).join('')}</ol>
+  </div></div></section>`}
+function catRows(cats){return Object.keys(CATS).map(k=>{const c=cats[k]||{score:null};return `<div class="crow"><span class="cl">${CATS[k][0]}</span><span class="bar${c.score==null?' na':''}"><i style="width:${c.score||0}%"></i></span><b>${c.score==null?'—':c.score}</b><small>${c.score==null?'لم يُفحص':'المصدر: '+esc(c.src)}</small></div>`}).join('')}
+function vMetrics(r){const m=r.metrics||{};
+  if(m.src==='lh')return `<div class="card"><h3>قياسات Lighthouse (جوال)</h3><div class="tiles">${[['lcp','أكبر عنصر مرئي (LCP)'],['fcp','أول ظهور للمحتوى (FCP)'],['tbt','زمن الحجب (TBT)'],['cls','قفز التخطيط (CLS)'],['si','مؤشر السرعة']].filter(x=>m[x[0]]).map(x=>`<div class="tile"><b>${esc(m[x[0]])}</b><span>${x[1]}</span></div>`).join('')}</div></div>`;
+  if(m.src==='dev')return `<div class="card"><h3>قياس التحميل على جهازك</h3><div class="tiles">${[['load','اكتمال التحميل',v=>(v/1000).toFixed(1)+' ث'],['ttfb','استجابة الخادم',v=>v+' م.ث'],['lcp','أكبر عنصر مرئي',v=>(v/1000).toFixed(1)+' ث'],['cls','قفز التخطيط',v=>v],['res','عدد الموارد',v=>v]].filter(x=>m[x[0]]!=null&&m[x[0]]!==0).map(x=>`<div class="tile"><b>${esc(x[2](m[x[0]]))}</b><span>${x[1]}</span></div>`).join('')}</div><p class="muted" style="margin-top:10px;font-size:14px">قيست في متصفحك؛ قد تكون أسرع من زيارة أولى بسبب التخزين المؤقت.</p></div>`;
+  return `<div class="card"><h3>قياسات الأداء</h3><p class="muted">لا توجد قياسات أداء في هذا التحليل. أضف تقرير PageSpeed أو استخدم أداة الزحف في التحليل القادم.</p></div>`}
+function vIssue(i,ix){return `<details class="issue"><summary><span class="pill ${i.sev}">${SEV[i.sev]}</span><span class="it">${esc(i.title)}</span><span class="ic">${esc(CATS[i.cat][0])} · ${esc(SRC[i.src]||'')}${i.pages&&i.pages.length?' · '+esc(i.pages.join('، ')):''}</span></summary><div class="ib">
+  <dl>${i.impact?`<dt>الأثر على المستخدم</dt><dd>${esc(i.impact)}</dd>`:''}${i.cause?`<dt>السبب المحتمل</dt><dd>${esc(i.cause)}</dd>`:''}${i.fix?`<dt>الحل المقترح</dt><dd>${esc(i.fix)}</dd>`:''}${i.expected?`<dt>النتيجة المتوقعة</dt><dd>${esc(i.expected)}</dd>`:''}</dl>
+  ${i.detail?`<p class="det">${esc(i.detail)}</p>`:''}
+  <div class="pr"><div class="prh"><b>برومت جاهز للتنفيذ</b><button class="btn sm" data-act="copyp" data-i="${ix}">نسخ</button></div><pre>${esc(i.prompt)}</pre></div></div></details>`}
+function vReport(p,r,all){const prev=p.reports[p.reports.indexOf(r)-1];
+  const cnt={critical:0,high:0,medium:0,low:0};r.issues.forEach(i=>cnt[i.sev]++);const f=all?'all':S.filter;
+  const list=r.issues.map((i,ix)=>[i,ix]).filter(([i])=>f==='all'||i.sev===f);
+  return `<section class="band" id="report"><div class="wrap">
+  <div class="card rhead"><div class="score">${ring(r.score,150)}<div class="lvl">${esc(r.level)}</div></div>
+   <div><p class="kicker">تقرير ${esc(fmt(r.at))}${r.pagesCount?' · '+r.pagesCount+' صفحة':''}</p><h2>${esc(r.siteType||'التقييم العام للمنصة')}</h2>${r.purpose?`<p><b>الغرض:</b> ${esc(r.purpose)}</p>`:''}<p>${esc(r.summary)}</p><p class="srcs">مصادر البيانات: ${esc(r.sources.join('، ')||'—')}</p>
+   <div class="row noprint"><button class="btn gold" data-act="master">طوّر منصتي</button><button class="btn" data-act="collect">إعادة التحليل</button>${prev?`<button class="btn" data-act="cmp" data-a="${esc(prev.id)}" data-b="${esc(r.id)}">مقارنة قبل وبعد</button>`:''}<button class="btn" data-act="pdf">تصدير PDF</button><button class="btn" data-act="copytext">نسخ التقرير نصًا</button></div></div></div>
+  ${r.shots&&(r.shots.mobile||r.shots.desktop)?`<div class="card shots"><h3>موقعك كما يراه الزوار</h3><div class="shotrow">${r.shots.desktop?`<figure class="desk"><img src="${esc(r.shots.desktop)}" alt="لقطة الموقع على سطح المكتب"><figcaption>سطح المكتب</figcaption></figure>`:''}${r.shots.mobile?`<figure class="phone"><img src="${esc(r.shots.mobile)}" alt="لقطة الموقع على الجوال"><figcaption>الجوال</figcaption></figure>`:''}</div></div>`:''}
+  ${r.partial?`<p class="warn">التقييم جزئي: غُطّيت ${Object.values(r.cats).filter(c=>c.score!=null).length} من 8 محاور فقط، والدرجة محسوبة من المحاور المفحوصة. راجع «ما تعذّر فحصه» لإكمال الصورة.</p>`:''}
+  <div class="grid2"><div class="card"><h3>التقييم حسب المحور</h3>${catRows(r.cats)}</div>${vMetrics(r)}</div>
+  <h3 class="sh">نقاط القوة <span>${r.strengths.length}</span></h3>${r.strengths.length?`<div class="cards">${r.strengths.map(s=>`<div class="card"><h4>${esc(s.title)}</h4>${s.why?`<p><span class="lab">لماذا: </span>${esc(s.why)}</p>`:''}${s.leverage?`<p><span class="lab">استفد منها: </span>${esc(s.leverage)}</p>`:''}</div>`).join('')}</div>`:'<p class="muted">لم تُرصد نقاط قوة مؤكدة من البيانات المتاحة.</p>'}
+  <h3 class="sh">نقاط الضعف <span>${r.issues.length}</span></h3>
+  ${r.issues.length?`<div class="filters noprint">${[['all','الكل',r.issues.length],...Object.keys(SEV).map(k=>[k,SEV[k],cnt[k]])].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="filter" data-k="${k}" ${n?'':'disabled'}>${l} (${n})</button>`).join('')}</div>${list.map(([i,ix])=>vIssue(i,ix)).join('')}`:'<p class="muted">لم تُرصد مشكلات في ما فُحص.</p>'}
+  <h3 class="sh">فرص التطوير <span>${r.opps.length}</span></h3>${r.opps.length?`<div class="cards">${r.opps.map((o,ix)=>`<div class="card"><h4>${esc(o.title)}</h4><p>${esc(o.detail)}</p>${o.prompt?`<div class="pr"><div class="prh"><b>برومت</b><button class="btn sm" data-act="copyo" data-i="${ix}">نسخ</button></div><pre>${esc(o.prompt)}</pre></div>`:''}</div>`).join('')}</div>`:`<p class="muted">${r.sources.includes('تحليل بالذكاء الاصطناعي')?'لا توجد اقتراحات إضافية.':'تُقترح فرص التطوير عند تفعيل التحليل بالذكاء الاصطناعي.'}</p>`}
+  <div class="grid2"><div class="card"><h3>ما تم فحصه</h3><ul class="cov">${r.checked.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul></div><div class="card"><h3>ما تعذّر فحصه</h3><ul class="cov">${r.untested.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  ${r.pagesList.length?`<details class="card" style="margin-top:16px" ${all?'open':''}><summary>الصفحات المفحوصة (${r.pagesList.length})</summary><ul class="plist">${r.pagesList.map(x=>`<li><span>${esc(pathOf(x.url))}</span><b class="${x.status>=400||!x.status?'down':''}">${x.status||'تعذّر'}${x.spa?' · جافاسكربت':''}</b></li>`).join('')}</ul></details>`:''}
+  </div></section>`}
+function vHistory(p,r){const rs=p.reports.slice().reverse();
+  return `<section class="band noprint"><div class="wrap"><h3 class="sh">سجل التحليلات <span>${rs.length}</span></h3><div class="hist">${rs.map(x=>{const i=p.reports.indexOf(x),pv=p.reports[i-1];return `<div class="hrow ${r&&x.id===r.id&&!S.cmp?'on':''}">${ring(x.score,46)}<div class="grow"><b>${esc(fmt(x.at))}</b><div class="muted" style="font-size:14px">${esc(x.level)} · ${x.issues.length} ملاحظة · ${x.pagesCount} صفحة</div></div><button class="btn sm" data-act="view" data-id="${esc(x.id)}">عرض</button>${pv?`<button class="btn sm ghost" data-act="cmp" data-a="${esc(pv.id)}" data-b="${esc(x.id)}">مقارنة بالسابق</button>`:''}</div>`}).join('')}</div></div></section>`}
+function vCompare(a,b){const ka=new Set(a.issues.map(i=>i.key)),kb=new Set(b.issues.map(i=>i.key));
+  const solved=a.issues.filter(i=>!kb.has(i.key)),still=b.issues.filter(i=>ka.has(i.key)),fresh=b.issues.filter(i=>!ka.has(i.key));
+  const d=a.score!=null&&b.score!=null?b.score-a.score:null;
+  const li=(arr,cls)=>arr.length?`<ul class="clist">${arr.map(i=>`<li><span class="pill ${i.sev}">${SEV[i.sev]}</span><span class="${cls||''}">${esc(i.title)}</span></li>`).join('')}</ul>`:'<p class="muted">لا شيء.</p>';
+  const aiNote=(a.sources.includes('تحليل بالذكاء الاصطناعي')!==b.sources.includes('تحليل بالذكاء الاصطناعي'))||(a.sources.includes('Google Lighthouse')!==b.sources.includes('Google Lighthouse'));
+  return `<section class="band" id="report"><div class="wrap"><div class="chead"><h2>المقارنة قبل وبعد</h2><button class="btn ghost sm" data-act="view" data-id="${esc(b.id)}">العودة إلى التقرير</button></div>
+  <div class="card cmpt" style="margin-top:12px"><div>${ring(a.score,110)}<p class="muted">قبل · ${esc(fmt(a.at))}</p></div><div class="dl"><div class="delta ${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+d}</div><p class="muted">التغير في الدرجة</p></div><div>${ring(b.score,110)}<p class="muted">بعد · ${esc(fmt(b.at))}</p></div></div>
+  ${aiNote?'<p class="warn">مصادر البيانات تختلف بين التحليلين (الذكاء الاصطناعي أو Lighthouse)، لذا قد يعكس جزء من الفرق اختلاف التغطية لا التعديلات فقط.</p>':''}
+  <div class="card" style="margin-top:16px"><h3>التغير حسب المحور</h3>${Object.keys(CATS).map(k=>{const x=a.cats[k]&&a.cats[k].score,y=b.cats[k]&&b.cats[k].score;const dd=x!=null&&y!=null?y-x:null;return `<div class="crow"><span class="cl">${CATS[k][0]}</span><span class="bar${y==null?' na':''}"><i style="width:${y||0}%"></i></span><b class="${dd>0?'up':dd<0?'down':''}">${dd==null?'—':(dd>0?'+':'')+dd}</b><small>${x==null?'—':x} ← ${y==null?'—':y}</small></div>`}).join('')}</div>
+  <div class="cards" style="margin-top:16px"><div class="card"><h3 class="up">مشكلات حُلّت (${solved.length})</h3>${li(solved)}</div><div class="card"><h3>ما زالت قائمة (${still.length})</h3>${li(still)}</div><div class="card"><h3 class="down">مشكلات جديدة (${fresh.length})</h3>${li(fresh)}</div></div>
+  </div></section>`}
+function render(){const a=$('#app');const p=cur();if(S.view==='project'&&p)a.innerHTML=vProject(p);else{S.view='home';a.innerHTML=vHome()}}
+function go(v,pid){S.view=v;S.pid=pid||null;S.cmp=null;S.filter='all';S.progress=[];if(pid){const p=cur();S.rid=p&&p.reports.length?p.reports[p.reports.length-1].id:null}render();scrollTo(0,0)}
+
+/* ---------- التصدير ---------- */
+function reportText(p,r){let t=`تقرير مِرآة — ${p.name}\n${p.url}\n${fmt(r.at)}\n\nالدرجة: ${r.score==null?'—':r.score}/100 (${r.level})\n${r.siteType?'نوع الموقع: '+r.siteType+'\n':''}${r.summary}\n\nالمحاور:\n`;
+  Object.keys(CATS).forEach(k=>{const c=r.cats[k];t+=`- ${CATS[k][0]}: ${c&&c.score!=null?c.score+' ('+c.src+')':'لم يُفحص'}\n`});
+  t+='\nنقاط القوة:\n'+(r.strengths.map(s=>'- '+s.title+(s.why?': '+s.why:'')).join('\n')||'—');
+  t+='\n\nنقاط الضعف:\n';r.issues.forEach((i,n)=>{t+=`\n${n+1}. [${SEV[i.sev]}] ${i.title} — ${CATS[i.cat][0]}${i.pages.length?' — '+i.pages.join('، '):''}\nالأثر: ${i.impact}\nالسبب المحتمل: ${i.cause}\nالحل: ${i.fix}\nالنتيجة المتوقعة: ${i.expected}\nالبرومت:\n${i.prompt}\n`});
+  if(r.opps.length)t+='\nفرص التطوير:\n'+r.opps.map(o=>'- '+o.title+': '+o.detail).join('\n');
+  t+='\n\nما تعذّر فحصه:\n'+r.untested.map(x=>'- '+x).join('\n');return t}
+function loadLib(){if(window.html2pdf)return Promise.resolve();if(libP)return libP;libP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>res();s.onerror=()=>{libP=null;rej(new Error('lib'))};document.head.appendChild(s)});return libP}
+async function exportPdf(p,r){toast('جارٍ إنشاء ملف PDF…');let box;
+  try{await loadLib();box=document.createElement('div');box.className='pdfwrap';box.innerHTML=`<div style="padding:10px 10px 0"><span class="logo">مِرآة</span> <span class="muted">· ${esc(p.name)} · <span dir="ltr">${esc(p.url)}</span></span></div>`+vReport(p,r,true);
+    box.querySelectorAll('.noprint').forEach(e=>e.remove());box.querySelectorAll('details').forEach(d=>{d.open=true});document.body.appendChild(box);
+    await new Promise(res=>setTimeout(res,150));
+    await window.html2pdf().set({margin:[8,8,8,8],filename:'miraah-'+hostOf(p.url).replace(/[^\w.-]/g,'')+'-'+new Date(r.at).toISOString().slice(0,10)+'.pdf',image:{type:'jpeg',quality:.92},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.issue','.card','.crow']}}).from(box).save();
+    box.remove();toast('تم تنزيل ملف PDF')}
+  catch(e){if(box)box.remove();toast(e&&e.message==='lib'?'تعذّر تحميل مكتبة PDF؛ استخدم «نسخ التقرير نصًا».':'تعذّر إنشاء الملف.')}}
+
+/* ---------- الأحداث ---------- */
+function startUrl(raw){raw=(raw||'').trim();if(!raw)return toast('أدخل رابط الموقع');if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+  let u;try{u=new URL(raw)}catch(e){return toast('الرابط غير صحيح')}if(!/\./.test(u.hostname)&&u.hostname!=='localhost')return toast('الرابط غير صحيح');
+  const url=u.origin+(u.pathname==='/'?'':u.pathname);let p=S.projects.find(x=>hostOf(x.url)===u.host);
+  if(!p){p={id:uid(),name:u.hostname.replace(/^www\./,''),url,created:Date.now(),updated:Date.now(),reports:[]};S.projects.unshift(p);saveProject(p)}
+  S.uploads=[];S.extra=[];go('project',p.id);runAnalysis()}
+document.addEventListener('submit',e=>{if(e.target.id==='urlf'){e.preventDefault();startUrl($('#url').value)}else if(e.target.id==='renf'){e.preventDefault();const p=S.projects.find(x=>x.id===e.target.dataset.id);const v=$('#rn').value.trim();if(p&&v){p.name=v.slice(0,80);p.updated=Date.now();saveProject(p)}closeModal();render()}});
+document.addEventListener('input',e=>{if(e.target.id==='extra')S.extra=e.target.value.split(/\s+/).map(x=>x.trim()).filter(x=>/^https?:\/\/\S+\.\S+/i.test(x)).slice(0,10)});
+document.addEventListener('change',e=>{if(e.target.id==='files'){addFiles([...e.target.files]);e.target.value=''}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,p=cur(),id=b.dataset.id;
+  const rep=()=>p&&(p.reports.find(x=>x.id===S.rid)||p.reports[p.reports.length-1]);
+  switch(a){
+  case 'home':go('home');break;
+  case 'open':go('project',id);{const q=cur();if(q&&!q.reports.length){S.collecting=true;render()}}break;
+  case 'reopen':S.uploads=[];go('project',id);S.collecting=true;render();{const c=$('#collector');if(c)c.scrollIntoView()}break;
+  case 'rename':{const q=S.projects.find(x=>x.id===id);if(!q)break;modal(`<h3>تسمية المشروع</h3><form id="renf" data-id="${esc(q.id)}"><label for="rn" class="sr">اسم المشروع</label><input id="rn" value="${esc(q.name)}" maxlength="80"><div class="row"><button class="btn gold">حفظ</button><button type="button" class="btn ghost" data-act="close">إلغاء</button></div></form>`);break}
+  case 'del':{const q=S.projects.find(x=>x.id===id);if(!q)break;modal(`<h3>حذف «${esc(q.name)}»؟</h3><p class="muted">سيُحذف المشروع و${q.reports.length} تقرير نهائيًا.</p><div class="row"><button class="btn gold" data-act="delok" data-id="${esc(q.id)}">حذف نهائي</button><button class="btn ghost" data-act="close">إلغاء</button></div>`);break}
+  case 'delok':{const q=S.projects.find(x=>x.id===id);if(q){q.reports.forEach(r=>dropDoc('r_'+r.id));dropDoc('p_'+q.id);S.projects=S.projects.filter(x=>x!==q);saveLocal()}closeModal();go('home');toast('حُذف المشروع');break}
+  case 'close':closeModal();break;
+  case 'collect':S.collecting=true;S.cmp=null;S.progress=[];render();{const c=$('#collector');if(c)c.scrollIntoView({behavior:'smooth'})}break;
+  case 'cancel':S.collecting=false;S.uploads=[];render();break;
+  case 'rmup':S.uploads.splice(+b.dataset.i,1);render();break;
+  case 'run':runAnalysis();break;
+  case 'stop':if(runCtl)runCtl.abort();break;
+  case 'view':S.rid=id;S.cmp=null;S.filter='all';render();{const r=$('#report');if(r)r.scrollIntoView({behavior:'smooth'})}break;
+  case 'cmp':S.cmp=[b.dataset.a,b.dataset.b];S.rid=b.dataset.b;render();{const r=$('#report');if(r)r.scrollIntoView({behavior:'smooth'})}break;
+  case 'filter':S.filter=b.dataset.k;render();{const r=$('.filters');if(r)r.scrollIntoView({block:'nearest'})}break;
+  case 'copyp':{const r=rep();if(r&&r.issues[+b.dataset.i])copy(r.issues[+b.dataset.i].prompt);break}
+  case 'copyo':{const r=rep();if(r&&r.opps[+b.dataset.i])copy(r.opps[+b.dataset.i].prompt);break}
+  case 'copytext':{const r=rep();if(r)copy(reportText(p,r));break}
+  case 'pdf':{const r=rep();if(r)exportPdf(p,r);break}
+  case 'master':{const r=rep();if(!r)break;const t=masterPrompt(p,r);S.mp=t;
+    modal(`<h3>طوّر منصتي: برومت شامل</h3><p class="muted">يجمع ${r.issues.length} ملاحظة مرتبة حسب الأولوية، ويحدد للمنصة المنفّذة ما تعدّله وما تبقيه كما هو.</p><pre id="mp">${esc(t)}</pre><div class="row"><button class="btn gold" data-act="mcopy">نسخ البرومت</button><button class="btn ghost" data-act="close">إغلاق</button></div><p class="muted" id="mpn" style="font-size:14px;margin-top:10px"></p>`);break}
+  case 'mcopy':copy($('#mp').textContent);break;
+  }});
+function init(){S.projects=loadLocal();setStore();render()}
+init();
+})();
+</script>
+</body>
+</html>
