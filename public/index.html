@@ -168,6 +168,10 @@ ul.cov{padding-inline-start:20px;margin:0}ul.cov li{margin-bottom:6px;font-size:
 .desk img{width:min(100%,560px);border:7px solid var(--navy);border-bottom-width:16px;border-radius:12px}
 .phone img{width:min(42vw,170px);border:7px solid var(--navy);border-radius:24px}
 .lbl{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.fi.ok{border-color:var(--ok)}.fi.no{border-color:var(--high)}.fi h3 small{font-size:13px;font-weight:600;margin-inline-start:8px;padding:2px 10px;border-radius:99px;background:var(--goldbg);color:var(--gold2)}
+.jh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ease{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;border:1px solid currentColor}
+.e0{color:var(--ok)}.e1{color:var(--med)}.e2{color:var(--crit)}.uxs{color:var(--gold)!important;font-size:17px}.uxs b{font-size:22px}
+.techd>summary{font-size:17px}.techd small{font-weight:400;margin-inline-start:6px}
 .foot{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px 40px}
 @media(max-width:860px){.methods,.how{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.heroin{grid-template-columns:minmax(0,1fr)}.lens{display:none}.tag{display:none}
@@ -191,7 +195,8 @@ const pathOf=u=>{try{const x=new URL(u);let p=x.pathname;try{p=decodeURI(p)}catc
 const hostOf=u=>{try{return new URL(u).host}catch(e){return String(u)}};
 const fmt=t=>{try{return new Date(t).toLocaleString('ar-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'})}catch(e){return new Date(t).toISOString().slice(0,16)}};
 const SEV={critical:'حرجة',high:'مرتفعة',medium:'متوسطة',low:'منخفضة'};const SO={critical:0,high:1,medium:2,low:3};
-const CATS={design:['التصميم والهوية البصرية',12],ux:['تجربة المستخدم والتنقل',16],mobile:['التوافق مع الجوال',14],perf:['السرعة والأداء',14],content:['وضوح المحتوى وتنظيمه',10],a11y:['سهولة الوصول',12],seo:['أساسيات SEO',11],security:['أساسيات الأمان',11]};
+const CATS={ux:['تجربة المستخدم وسهولة الاستخدام',28],design:['التصميم والوضوح البصري',16],mobile:['سهولة الاستخدام على الجوال',16],content:['وضوح المحتوى والرسالة',14],perf:['السرعة',10],a11y:['سهولة الوصول',8],seo:['الظهور في البحث (SEO)',4],security:['الأمان',4]};
+const UXC=['ux','design','mobile','content'];
 const SRC={auto:'فحص آلي',lh:'Lighthouse',live:'قياس حي',ai:'ذكاء اصطناعي'};
 const KEEP='\n\nحافظ على التصميم الحالي وجميع الصفحات والوظائف والمحتوى كما هي، ولا تعدّل أي شيء خارج نطاق هذا الطلب. بعد التنفيذ اذكر ما عدّلته بالتحديد.';
 const lvl=s=>s==null?'غير مكتمل':s>=90?'ممتاز':s>=75?'جيد جدًا':s>=60?'جيد':s>=40?'يحتاج إلى تحسين':'ضعيف';
@@ -387,28 +392,41 @@ function aiPrompt(p,F,lh,ev,auto,prev){
   const data={url:p.url,pages:F.slice(0,10).map(f=>({path:f.path,status:f.status,title:f.title,description:f.desc,headings:f.heads.slice(0,14).map(h=>'h'+h.l+': '+h.t),navigation:f.nav,buttons:[...new Set(f.btns.map(b=>b.text).filter(Boolean))].slice(0,15),forms:f.forms,fields:f.ins.slice(0,12).map(i=>i.type+(i.lt?' «'+i.lt+'»':i.ph?' ('+i.ph+')':'')),images:f.imgs.length,jsRendered:f.spa,text:f.text.slice(0,1500)})),
     measured:{lighthouse:lh?{performance:lh.perf,accessibility:lh.a11y,seo:lh.seo,bestPractices:lh.bp,metrics:lh.metrics}:null,device:ev.perf,live:ev.lives},
     autoFindings:auto.map(i=>i.title),previousIssues:prev?prev.issues.filter(i=>i.src==='ai').map(i=>({key:i.key.replace(/^ai:/,''),title:i.title})):[]};
-  return `أنت «مِرآة»: مستشار تقني ومصمم ومحلل جودة مواقع خبير. حلّل المنصة التالية اعتمادًا فقط على البيانات المرفقة${ev.images.length?' ولقطات الشاشة المرفقة ('+ev.images.length+'، أولها لقطة الجوال ثم سطح المكتب من Google Lighthouse ثم أي لقطات رفعها المالك)':''}.
+  return `أنت «مِرآة»: خبير تجربة مستخدم (UX) وقابلية استخدام، تقيّم المواقع من منظور الزائر الحقيقي لا من منظور تقني. حلّل المنصة التالية اعتمادًا فقط على البيانات المرفقة${ev.images.length?' ولقطات الشاشة المرفقة ('+ev.images.length+'، أولها لقطة الجوال ثم سطح المكتب من Google Lighthouse ثم أي لقطات رفعها المالك)':''}.
+المطلوب الأساسي: إلى أي حد يسهل على الزائر فهم الموقع واستخدامه وإنجاز ما جاء من أجله؟
+افحص بعمق:
+1. الانطباع الأول (اختبار الخمس ثوانٍ): هل يفهم الزائر فورًا ما هذا الموقع، ولمن، وماذا يفعل بعدها؟
+2. رحلات المستخدم: حدّد من 3 إلى 5 مهام رئيسية يأتي الزائر لإنجازها في هذا النوع من المواقع (مثل: معرفة الخدمة، الحجز، الطلب، التواصل، الوصول للموقع)، وقيّم سهولة كل مهمة وعدد خطواتها وما يعيقها.
+3. التنقل: وضوح القائمة، تسمية الروابط بلغة الزائر، معرفة «أين أنا»، والعودة.
+4. الأزرار والدعوات لاتخاذ إجراء: وضوحها، بروزها، صياغتها، وموقعها.
+5. النماذج: عدد الحقول، وضوح التسميات، صعوبة التعبئة على الجوال.
+6. الاستخدام على الجوال: سهولة الوصول بالإبهام، حجم النص والأزرار، ترتيب المحتوى.
+7. المحتوى: وضوح الرسالة، سهولة القراءة والمسح بالعين، الاتساق، الثقة (معلومات تواصل، صور حقيقية، وضوح الأسعار والشروط).
+8. التصميم: التسلسل البصري، التباين، الاتساق، الازدحام، ووضوح ما هو قابل للنقر.
+9. مبادئ قابلية الاستخدام (Nielsen): وضوح حالة النظام، التطابق مع لغة المستخدم، منع الأخطاء، التعرّف بدل التذكّر.
 قواعد صارمة:
-- افهم طبيعة الموقع والغرض منه أولًا، وخصّص التحليل بحسب نوعه.
-- لا تختلق مشاكل لزيادة العدد. كل ملاحظة يجب أن تستند إلى دليل ظاهر في البيانات، مع ذكر الصفحة.
-- فرّق بين الخطأ الفعلي والاختيار التصميمي المقبول؛ الاختيارات الذوقية ليست أخطاء.
-- لا تكرر المشكلات التقنية المرصودة آليًا (autoFindings). ركّز على: التصميم والهوية، تجربة المستخدم وترتيب الصفحات والتنقل، وضوح المحتوى وتنظيمه، الأزرار والنماذج والوظائف كما تظهر في البنية، ومدى خدمة الموقع لهدفه.
-- ${ev.images.length?'قيّم التصميم البصري من لقطات الشاشة فقط.':'لا توجد لقطات شاشة: لا تحكم على الألوان والجماليات؛ اجعل scores.design = null واذكر ذلك في untested.'}
-- الصفحات ذات jsRendered=true يُبنى محتواها بالجافاسكربت ولم يظهر نصها؛ لا تحكم على محتواها.
-- لا تدّعِ أنك اختبرت النقر أو إرسال النماذج؛ أنت ترى البنية فقط. اذكر ما تعذّر الحكم عليه في untested.
-- البرومت لكل مشكلة: بالعربية، موجّه لمنصة بناء مواقع بالذكاء الاصطناعي، محدد ومباشر (الصفحة، العنصر، التغيير المطلوب بالتفصيل، وما يجب ألا يتغير)، من 3 إلى 7 جمل، قابل للتنفيذ دون أسئلة.
+- افهم طبيعة الموقع وجمهوره أولًا، وخصّص التحليل بحسبه.
+- لا تختلق مشاكل لزيادة العدد. كل ملاحظة تستند إلى دليل ظاهر في البيانات أو اللقطات، مع ذكر الصفحة والعنصر.
+- فرّق بين المشكلة الفعلية والاختيار التصميمي المقبول؛ الاختيارات الذوقية ليست مشكلات.
+- اكتب بلغة بسيطة يفهمها صاحب موقع غير تقني، وصِف الأثر من منظور الزائر.
+- الملاحظات التقنية البحتة مرصودة آليًا (autoFindings)؛ لا تكررها، وركّز على التجربة.
+- ${ev.images.length?'قيّم التصميم والتجربة البصرية من لقطات الشاشة.':'لا توجد لقطات شاشة: لا تحكم على الألوان والجماليات؛ اجعل scores.design = null واذكر ذلك في untested.'}
+- الصفحات ذات jsRendered=true يُبنى محتواها بالجافاسكربت ولم يظهر نصها؛ اعتمد على اللقطات لتقييمها إن وُجدت.
+- لا تدّعِ أنك نقرت أو أرسلت نماذج؛ أنت ترى البنية واللقطات فقط. اذكر ما تعذّر الحكم عليه في untested.
+- البرومت لكل مشكلة: بالعربية، موجّه لمنصة بناء مواقع بالذكاء الاصطناعي، محدد ومباشر (الصفحة، العنصر، التغيير المطلوب بالتفصيل، النص المقترح إن وُجد، وما يجب ألا يتغير)، من 3 إلى 7 جمل، قابل للتنفيذ دون أسئلة.
 - إن كانت مشكلة ما موجودة في previousIssues وما زالت قائمة فأعد استخدام مفتاحها key نفسه.
-- عدد المشكلات بقدر ما هو موجود فعلًا (من 0 إلى 12). الدرجات من 0 إلى 100، أو null إن لم تتوفر أدلة كافية.
+- عدد المشكلات بقدر ما هو موجود فعلًا (من 0 إلى 15). الدرجات من 0 إلى 100، أو null إن لم تتوفر أدلة كافية.
 أعد JSON فقط بهذا الشكل:
-{"siteType":"نوع الموقع بكلمات قليلة","purpose":"الغرض","summary":"ملخص شامل من 3 إلى 5 جمل","scores":{"design":0,"ux":0,"content":0,"mobile":0},"strengths":[{"title":"","why":"","leverage":"كيف يُستفاد منها أكثر"}],"issues":[{"key":"short-english-kebab-key","title":"","category":"design|ux|content|mobile","severity":"critical|high|medium|low","pages":["/path"],"impact":"الأثر على المستخدم","cause":"السبب المحتمل","fix":"الحل المقترح","expected":"النتيجة المتوقعة","prompt":"برومت التنفيذ"}],"opportunities":[{"title":"","detail":"","prompt":""}],"untested":[""]}
+{"siteType":"نوع الموقع بكلمات قليلة","purpose":"الغرض","audience":"الجمهور المتوقع","summary":"ملخص من 3 إلى 5 جمل عن تجربة الزائر","firstImpression":{"clear":true,"text":"ما الذي يفهمه الزائر في أول 5 ثوانٍ وما الذي ينقصه"},"journeys":[{"task":"مهمة يريدها الزائر","ease":"سهلة|متوسطة|صعبة","steps":"كيف ينجزها الآن","friction":"ما يعيقه","fix":"التحسين المقترح"}],"scores":{"ux":0,"design":0,"mobile":0,"content":0},"strengths":[{"title":"","why":"","leverage":"كيف يُستفاد منها أكثر"}],"issues":[{"key":"short-english-kebab-key","title":"","category":"ux|design|mobile|content","severity":"critical|high|medium|low","pages":["/path"],"impact":"الأثر على الزائر","cause":"السبب المحتمل","fix":"الحل المقترح","expected":"النتيجة المتوقعة","prompt":"برومت التنفيذ"}],"opportunities":[{"title":"","detail":"","prompt":""}],"untested":[""]}
 البيانات:
 ${JSON.stringify(data)}`}
 function normAI(j){if(!j||typeof j!=='object'||Array.isArray(j))return null;
   const s=(x,n)=>typeof x==='string'?x.slice(0,n||1800):'';const sc=x=>typeof x==='number'&&x>=0&&x<=100?Math.round(x):null;
   const sev=x=>SEV[x]?x:'medium';const cat=x=>CATS[x]?x:'ux';const arr=x=>Array.isArray(x)?x:[];
-  return{siteType:s(j.siteType,80),purpose:s(j.purpose,300),summary:s(j.summary,1400),scores:{design:sc(j.scores&&j.scores.design),ux:sc(j.scores&&j.scores.ux),content:sc(j.scores&&j.scores.content),mobile:sc(j.scores&&j.scores.mobile)},
+  const fi=j.firstImpression&&typeof j.firstImpression==='object'?{clear:j.firstImpression.clear===true,text:s(j.firstImpression.text,700)}:null;
+  return{audience:s(j.audience,200),firstImpression:fi&&fi.text?fi:null,journeys:arr(j.journeys).slice(0,6).map(x=>({task:s(x&&x.task,140),ease:['سهلة','متوسطة','صعبة'].includes(x&&x.ease)?x.ease:'متوسطة',steps:s(x&&x.steps,400),friction:s(x&&x.friction,500),fix:s(x&&x.fix,500)})).filter(x=>x.task),siteType:s(j.siteType,80),purpose:s(j.purpose,300),summary:s(j.summary,1400),scores:{design:sc(j.scores&&j.scores.design),ux:sc(j.scores&&j.scores.ux),content:sc(j.scores&&j.scores.content),mobile:sc(j.scores&&j.scores.mobile)},
     strengths:arr(j.strengths).slice(0,10).map(x=>({title:s(x&&x.title,140),why:s(x&&x.why,500),leverage:s(x&&x.leverage,500)})).filter(x=>x.title),
-    issues:arr(j.issues).slice(0,14).map(x=>{let k=String(x&&x.key||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50);if(!k)k=uid();return{key:'ai:'+k,src:'ai',cat:cat(x&&x.category),sev:sev(x&&x.severity),title:s(x&&x.title,160),pages:arr(x&&x.pages).slice(0,8).map(v=>String(v).slice(0,80)),impact:s(x&&x.impact,600),cause:s(x&&x.cause,600),fix:s(x&&x.fix,800),expected:s(x&&x.expected,500),prompt:s(x&&x.prompt,2400),detail:''}}).filter(x=>x.title&&x.prompt),
+    issues:arr(j.issues).slice(0,16).map(x=>{let k=String(x&&x.key||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50);if(!k)k=uid();return{key:'ai:'+k,src:'ai',cat:cat(x&&x.category),sev:sev(x&&x.severity),title:s(x&&x.title,160),pages:arr(x&&x.pages).slice(0,8).map(v=>String(v).slice(0,80)),impact:s(x&&x.impact,600),cause:s(x&&x.cause,600),fix:s(x&&x.fix,800),expected:s(x&&x.expected,500),prompt:s(x&&x.prompt,2400),detail:''}}).filter(x=>x.title&&x.prompt),
     opps:arr(j.opportunities).slice(0,8).map(x=>({title:s(x&&x.title,140),detail:s(x&&x.detail,600),prompt:s(x&&x.prompt,2000)})).filter(x=>x.title),
     untested:arr(j.untested).slice(0,8).map(x=>s(x,300)).filter(Boolean)}}
 
@@ -436,7 +454,7 @@ async function runAnalysis(){
       try{ai=normAI(await aiCall(aiPrompt(p,F,lh,ev,issues,prev),ev.images.slice(0,6),sig))}
       catch(e){if(e&&e.name==='AbortError')throw e;const m=String((e&&e.code)||'')+' '+String((e&&e.message)||'');aiErr=/missing_key/.test(m)?'لم يُضبط مفتاح الذكاء الاصطناعي (GEMINI_KEY) في إعدادات Netlify.':/429|RESOURCE_EXHAUSTED/.test(m)?'حصة الذكاء الاصطناعي المجانية انتهت مؤقتًا؛ أعد التحليل بعد قليل.':'تعذّر التحليل بالذكاء الاصطناعي هذه المرة.'}}
     step('حساب الدرجات وكتابة التقرير');
-    const all=issues.concat(ai?ai.issues:[]).sort((a,b)=>SO[a.sev]-SO[b.sev]);
+    const all=issues.concat(ai?ai.issues:[]).sort((a,b)=>(UXC.includes(b.cat)-UXC.includes(a.cat))||SO[a.sev]-SO[b.sev]||((b.src==='ai')-(a.src==='ai')));
     const by=k=>issues.filter(i=>i.cat===k);const hasF=F.length>0,hasLive=ev.lives.length>0;
     const cats={};const set=(k,vals,src)=>{const v=avg(vals);cats[k]={score:v,src:v==null?'':src.filter((x,i)=>typeof vals[i]==='number').join(' + ')}};
     set('a11y',[hasF?pen(by('a11y')):null,lh?lh.a11y:null],['فحص آلي','Lighthouse']);
@@ -445,7 +463,7 @@ async function runAnalysis(){
     set('mobile',[hasF?pen(by('mobile')):null,ai&&ev.images.length?ai.scores.mobile:null],['فحص آلي','ذكاء اصطناعي']);
     const dl=ev.perf&&ev.perf.load?Math.max(10,Math.min(96,Math.round(96-(ev.perf.load-1500)/70))):null;
     set('perf',[lh?lh.perf:dl],[lh?'Lighthouse':'توقيت التحميل على جهازك']);
-    set('ux',[hasF?pen(by('ux')):null,ai?ai.scores.ux:null],['فحص آلي','ذكاء اصطناعي']);
+    set('ux',[ai?ai.scores.ux:null,ai&&ai.scores.ux!=null?null:(hasF?pen(by('ux')):null)],['تحليل تجربة المستخدم','فحص آلي']);if(ai&&ai.scores.ux!=null&&hasF)cats.ux.score=Math.round(ai.scores.ux*.8+pen(by('ux'))*.2);
     set('design',[ai?ai.scores.design:null,null],['ذكاء اصطناعي']);
     set('content',[ai?ai.scores.content:null],['ذكاء اصطناعي']);
     if(cats.content.score!=null&&hasF)cats.content.score=Math.min(cats.content.score,pen(by('content')));
@@ -464,7 +482,7 @@ async function runAnalysis(){
     const fail=ev.pages.filter(x=>x.status===0);if(fail.length)untested.push('تعذّر جلب: '+fail.slice(0,5).map(x=>pathOf(x.url)).join('، '));
     if(ai)ai.untested.forEach(u=>untested.push(u));
     const met={};if(lh)Object.assign(met,{src:'lh',...lh.metrics});else if(ev.perf)Object.assign(met,{src:'dev',load:ev.perf.load,ttfb:ev.perf.ttfb,lcp:ev.perf.lcp,cls:ev.perf.cls,res:ev.perf.resources});
-    const r={id:uid(),at:Date.now(),url:p.url,pagesCount:F.length,sources,siteType:ai&&ai.siteType||'',purpose:ai&&ai.purpose||'',summary:(ai&&ai.summary?ai.summary+' ':'')+autoSum,score,level:lvl(score),partial:covered<5,cats,strengths:(ai?ai.strengths:[]).concat(good).slice(0,14),issues:all,opps:ai?ai.opps:[],checked,untested,metrics:met,shots:ev.shots||null,pagesList:ev.pages.map(x=>({url:x.url,status:x.status,spa:F.some(f=>f.url===x.url&&f.spa)})).slice(0,30),aiErr};
+    const r={id:uid(),at:Date.now(),url:p.url,pagesCount:F.length,sources,siteType:ai&&ai.siteType||'',audience:ai&&ai.audience||'',first:ai&&ai.firstImpression||null,journeys:ai?ai.journeys:[],purpose:ai&&ai.purpose||'',summary:(ai&&ai.summary?ai.summary+' ':'')+autoSum,score,level:lvl(score),partial:covered<5,cats,strengths:(ai?ai.strengths:[]).concat(good.slice(0,ai&&ai.strengths.length>=3?1:3)).slice(0,10),issues:all,opps:ai?ai.opps:[],checked,untested,metrics:met,shots:ev.shots||null,pagesList:ev.pages.map(x=>({url:x.url,status:x.status,spa:F.some(f=>f.url===x.url&&f.spa)})).slice(0,30),aiErr};
     p.reports.push(r);p.updated=Date.now();p.reports.slice(0,-2).forEach(x=>{delete x.shots});
     while(p.reports.length>10){const o=p.reports.shift();dropDoc('r_'+o.id)}
     saveProject(p);saveReport(p,r);
@@ -477,19 +495,24 @@ async function runAnalysis(){
 async function addFiles(files){for(const f of files){if(!/^image\//.test(f.type))continue;if(S.uploads.length>=4){toast('الحد الأقصى ٤ صور');break}const o=await fileToImg(f);if(o)S.uploads.push(o);else toast('تعذّرت قراءة '+f.name)}render()}
 
 /* ---------- البرومت الشامل ---------- */
-function masterPrompt(p,r){const g={critical:[],high:[],medium:[],low:[]};r.issues.forEach(i=>g[i.sev].push(i));let n=0;
+function masterPrompt(p,r){let n=0;const ux=r.issues.filter(i=>UXC.includes(i.cat)).sort((a,b)=>SO[a.sev]-SO[b.sev]),tech=r.issues.filter(i=>!UXC.includes(i.cat)).sort((a,b)=>SO[a.sev]-SO[b.sev]);
   const keep=r.strengths.slice(0,8).map(s=>'- '+s.title).join('\n');
-  let t=`أعمل على تطوير موقعي ${p.url}${r.siteType?' ('+r.siteType+')':''}. نفّذ التعديلات التالية بالترتيب، دون حذف أي ميزة قائمة أو تغيير أي وظيفة تعمل بشكل سليم.\n\n## ما يجب الإبقاء عليه كما هو\n${keep?keep+'\n':''}- جميع الصفحات الحالية ومساراتها وروابطها، والنماذج ومنطق إرسالها، والمحتوى النصي، والهوية البصرية (الألوان والخطوط والشعار)، ما لم يُطلب تغييرها صراحة أدناه.\n\n## التعديلات المطلوبة حسب الأولوية\n`;
-  ['critical','high','medium','low'].forEach(k=>{if(!g[k].length)return;t+=`\n### أولوية ${SEV[k]}\n`;g[k].forEach(i=>{n++;t+=`${n}. ${i.title}${i.pages&&i.pages.length?' — الصفحات: '+i.pages.join('، '):''}\n   المطلوب: ${i.fix}\n   ${i.prompt.replace(KEEP,'').replace(/\n+/g,' ').trim()}\n   النتيجة المتوقعة: ${i.expected}\n`})});
+  const item=i=>{n++;return `${n}. [${SEV[i.sev]}] ${i.title}${i.pages&&i.pages.length?' — الصفحات: '+i.pages.join('، '):''}\n   المطلوب: ${i.fix}\n   ${i.prompt.replace(KEEP,'').replace(/\n+/g,' ').trim()}\n   النتيجة المتوقعة: ${i.expected}\n`};
+  let t=`أعمل على تطوير موقعي ${p.url}${r.siteType?' ('+r.siteType+')':''}${r.audience?'، وجمهوره: '+r.audience:''}. الهدف الأول: أن يصبح الموقع أسهل وأوضح للزائر، ليفهمه فورًا وينجز ما جاء من أجله بأقل جهد. نفّذ التعديلات التالية بالترتيب، دون حذف أي ميزة قائمة أو تغيير أي وظيفة تعمل بشكل سليم.\n\n## ما يجب الإبقاء عليه كما هو\n${keep?keep+'\n':''}- جميع الصفحات الحالية ومساراتها وروابطها، والنماذج ومنطق إرسالها، والمحتوى النصي، والهوية البصرية (الألوان والخطوط والشعار)، ما لم يُطلب تغييرها صراحة أدناه.\n`;
+  if(r.first&&!r.first.clear)t+=`\n## الانطباع الأول\n${r.first.text}\nاجعل أعلى الصفحة الرئيسية يوضح خلال خمس ثوانٍ: ما هذا الموقع، ولمن، وما الخطوة التالية للزائر.\n`;
+  const hard=(r.journeys||[]).filter(j=>j.ease!=='سهلة');
+  if(hard.length){t+='\n## تسهيل رحلات الزائر\n';hard.forEach(j=>{t+=`- ${j.task} (حاليًا ${j.ease}): ${j.friction} ← ${j.fix}\n`})}
+  if(ux.length){t+='\n## تحسينات تجربة المستخدم (الأولوية)\n';ux.forEach(i=>{t+=item(i)})}
+  if(tech.length){t+='\n## تحسينات تقنية (بعد إنهاء ما سبق)\n';tech.forEach(i=>{t+=item(i)})}
   if(r.opps.length){t+='\n## تحسينات إضافية (بعد إنهاء ما سبق)\n';r.opps.forEach(o=>{t+=`- ${o.title}: ${o.detail}\n`})}
-  t+=`\n## قيود التنفيذ\n- عدّل فقط ما ذُكر أعلاه، ولا تُعِد بناء الصفحات من الصفر.\n- لا تغيّر أسماء المسارات أو الروابط الحالية، ولا تحذف أي قسم أو زر.\n- حافظ على دعم العربية واتجاه RTL في كل تعديل.\n- اختبر كل تعديل على شاشة جوال بعرض 360px وعلى سطح المكتب.\n\n## معايير القبول\n- كل بند أعلاه منفّذ ويمكن التحقق منه.\n- لا توجد وظيفة كانت تعمل وتوقفت.\n- عند الانتهاء، اكتب قائمة بما عدّلته في كل صفحة أو ملف، وأي بند تعذّر تنفيذه وسببه.`;
+  t+=`\n## قيود التنفيذ\n- عدّل فقط ما ذُكر أعلاه، ولا تُعِد بناء الصفحات من الصفر.\n- لا تغيّر أسماء المسارات أو الروابط الحالية، ولا تحذف أي قسم أو زر.\n- حافظ على دعم العربية واتجاه RTL في كل تعديل.\n- اكتب أي نص جديد بلغة بسيطة وقريبة من الزائر.\n- اختبر كل تعديل على شاشة جوال بعرض 360px وعلى سطح المكتب.\n\n## معايير القبول\n- كل بند أعلاه منفّذ ويمكن التحقق منه.\n- لا توجد وظيفة كانت تعمل وتوقفت.\n- عند الانتهاء، اكتب قائمة بما عدّلته في كل صفحة أو ملف، وأي بند تعذّر تنفيذه وسببه.`;
   return t}
 
 /* ---------- العرض ---------- */
 function vHome(){const ps=S.projects;
   return `<section class="hero band"><div class="wrap heroin"><div>
   <h1>ضع رابط منصتك، وانظر إليها كما يراها زوّارها.</h1>
-  <p class="lead">مِرآة تفحص صفحات موقعك، وتكشف نقاط القوة والضعف، ثم تكتب لك برومتات جاهزة لإصلاح كل مشكلة في منصة إنشاء موقعك.</p>
+  <p class="lead">مِرآة تزور موقعك بعين زائره: هل يفهمه فورًا؟ هل يجد ما يريد بسهولة؟ ثم تكتب لك برومتات جاهزة لجعل تجربته أسهل وأوضح.</p>
   <form id="urlf" class="urlf" novalidate><label for="url" class="sr">رابط الموقع</label><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" dir="ltr"><button class="btn gold lg">ابدأ التحليل</button></form>
   <p class="trio">حلّل | اكتشف | طوّر</p></div>
   <svg class="lens" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="cl"><ellipse cx="200" cy="200" rx="128" ry="160"/></clipPath><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4072"/><stop offset="1" stop-color="#14254a"/></linearGradient></defs>
@@ -534,17 +557,20 @@ function vIssue(i,ix){return `<details class="issue"><summary><span class="pill 
   <div class="pr"><div class="prh"><b>برومت جاهز للتنفيذ</b><button class="btn sm" data-act="copyp" data-i="${ix}">نسخ</button></div><pre>${esc(i.prompt)}</pre></div></div></details>`}
 function vReport(p,r,all){const prev=p.reports[p.reports.indexOf(r)-1];
   const cnt={critical:0,high:0,medium:0,low:0};r.issues.forEach(i=>cnt[i.sev]++);const f=all?'all':S.filter;
-  const list=r.issues.map((i,ix)=>[i,ix]).filter(([i])=>f==='all'||i.sev===f);
+  const L=r.issues.map((i,ix)=>[i,ix]),uxl=L.filter(([i])=>UXC.includes(i.cat)),tech=L.filter(([i])=>!UXC.includes(i.cat));
   return `<section class="band" id="report"><div class="wrap">
   <div class="card rhead"><div class="score">${ring(r.score,150)}<div class="lvl">${esc(r.level)}</div></div>
-   <div><p class="kicker">تقرير ${esc(fmt(r.at))}${r.pagesCount?' · '+r.pagesCount+' صفحة':''}</p><h2>${esc(r.siteType||'التقييم العام للمنصة')}</h2>${r.purpose?`<p><b>الغرض:</b> ${esc(r.purpose)}</p>`:''}<p>${esc(r.summary)}</p><p class="srcs">مصادر البيانات: ${esc(r.sources.join('، ')||'—')}</p>
+   <div><p class="kicker">تقرير ${esc(fmt(r.at))}${r.pagesCount?' · '+r.pagesCount+' صفحة':''}</p><h2>${esc(r.siteType||'التقييم العام للمنصة')}</h2>${r.purpose?`<p><b>الغرض:</b> ${esc(r.purpose)}${r.audience?' · <b>الجمهور:</b> '+esc(r.audience):''}</p>`:''}${r.cats.ux&&r.cats.ux.score!=null?`<p class="uxs">تجربة المستخدم: <b>${r.cats.ux.score}</b> من 100</p>`:''}<p>${esc(r.summary)}</p><p class="srcs">مصادر البيانات: ${esc(r.sources.join('، ')||'—')}</p>
    <div class="row noprint"><button class="btn gold" data-act="master">طوّر منصتي</button><button class="btn" data-act="collect">إعادة التحليل</button>${prev?`<button class="btn" data-act="cmp" data-a="${esc(prev.id)}" data-b="${esc(r.id)}">مقارنة قبل وبعد</button>`:''}<button class="btn" data-act="pdf">تصدير PDF</button><button class="btn" data-act="copytext">نسخ التقرير نصًا</button></div></div></div>
   ${r.shots&&(r.shots.mobile||r.shots.desktop)?`<div class="card shots"><h3>موقعك كما يراه الزوار</h3><div class="shotrow">${r.shots.desktop?`<figure class="desk"><img src="${esc(r.shots.desktop)}" alt="لقطة الموقع على سطح المكتب"><figcaption>سطح المكتب</figcaption></figure>`:''}${r.shots.mobile?`<figure class="phone"><img src="${esc(r.shots.mobile)}" alt="لقطة الموقع على الجوال"><figcaption>الجوال</figcaption></figure>`:''}</div></div>`:''}
+  ${r.first?`<div class="card fi ${r.first.clear?'ok':'no'}" style="margin-top:16px"><h3>الانطباع الأول <small>${r.first.clear?'واضح':'غير واضح'}</small></h3><p>${esc(r.first.text)}</p></div>`:''}
+  ${r.journeys&&r.journeys.length?`<h3 class="sh">رحلات الزائر <span>${r.journeys.length}</span></h3><div class="cards">${r.journeys.map(j=>`<div class="card jr"><div class="jh"><h4>${esc(j.task)}</h4><span class="ease e${['سهلة','متوسطة','صعبة'].indexOf(j.ease)}">${esc(j.ease)}</span></div>${j.steps?`<p><span class="lab">الآن: </span>${esc(j.steps)}</p>`:''}${j.friction?`<p><span class="lab">ما يعيقه: </span>${esc(j.friction)}</p>`:''}${j.fix?`<p><span class="lab">التحسين: </span>${esc(j.fix)}</p>`:''}</div>`).join('')}</div>`:''}
   ${r.partial?`<p class="warn">التقييم جزئي: غُطّيت ${Object.values(r.cats).filter(c=>c.score!=null).length} من 8 محاور فقط، والدرجة محسوبة من المحاور المفحوصة. راجع «ما تعذّر فحصه» لإكمال الصورة.</p>`:''}
   <div class="grid2"><div class="card"><h3>التقييم حسب المحور</h3>${catRows(r.cats)}</div>${vMetrics(r)}</div>
+  <h3 class="sh">مشكلات تجربة المستخدم <span>${uxl.length}</span></h3>
+  ${uxl.length?`<div class="filters noprint">${[['all','الكل',uxl.length],...Object.keys(SEV).map(k=>[k,SEV[k],uxl.filter(([i])=>i.sev===k).length])].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="filter" data-k="${k}" ${n?'':'disabled'}>${l} (${n})</button>`).join('')}</div>${uxl.filter(([i])=>f==='all'||i.sev===f).map(([i,ix])=>vIssue(i,ix)).join('')}`:'<p class="muted">لم تُرصد مشكلات في تجربة المستخدم في ما فُحص.</p>'}
   <h3 class="sh">نقاط القوة <span>${r.strengths.length}</span></h3>${r.strengths.length?`<div class="cards">${r.strengths.map(s=>`<div class="card"><h4>${esc(s.title)}</h4>${s.why?`<p><span class="lab">لماذا: </span>${esc(s.why)}</p>`:''}${s.leverage?`<p><span class="lab">استفد منها: </span>${esc(s.leverage)}</p>`:''}</div>`).join('')}</div>`:'<p class="muted">لم تُرصد نقاط قوة مؤكدة من البيانات المتاحة.</p>'}
-  <h3 class="sh">نقاط الضعف <span>${r.issues.length}</span></h3>
-  ${r.issues.length?`<div class="filters noprint">${[['all','الكل',r.issues.length],...Object.keys(SEV).map(k=>[k,SEV[k],cnt[k]])].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="filter" data-k="${k}" ${n?'':'disabled'}>${l} (${n})</button>`).join('')}</div>${list.map(([i,ix])=>vIssue(i,ix)).join('')}`:'<p class="muted">لم تُرصد مشكلات في ما فُحص.</p>'}
+  ${tech.length?`<details class="card techd" style="margin-top:16px" ${all?'open':''}><summary>ملاحظات تقنية (${tech.length}) <small class="muted">أداء، سهولة وصول، SEO، أمان</small></summary><div style="margin-top:12px">${tech.map(([i,ix])=>vIssue(i,ix)).join('')}</div></details>`:''}
   <h3 class="sh">فرص التطوير <span>${r.opps.length}</span></h3>${r.opps.length?`<div class="cards">${r.opps.map((o,ix)=>`<div class="card"><h4>${esc(o.title)}</h4><p>${esc(o.detail)}</p>${o.prompt?`<div class="pr"><div class="prh"><b>برومت</b><button class="btn sm" data-act="copyo" data-i="${ix}">نسخ</button></div><pre>${esc(o.prompt)}</pre></div>`:''}</div>`).join('')}</div>`:`<p class="muted">${r.sources.includes('تحليل بالذكاء الاصطناعي')?'لا توجد اقتراحات إضافية.':'تُقترح فرص التطوير عند تفعيل التحليل بالذكاء الاصطناعي.'}</p>`}
   <div class="grid2"><div class="card"><h3>ما تم فحصه</h3><ul class="cov">${r.checked.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul></div><div class="card"><h3>ما تعذّر فحصه</h3><ul class="cov">${r.untested.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   ${r.pagesList.length?`<details class="card" style="margin-top:16px" ${all?'open':''}><summary>الصفحات المفحوصة (${r.pagesList.length})</summary><ul class="plist">${r.pagesList.map(x=>`<li><span>${esc(pathOf(x.url))}</span><b class="${x.status>=400||!x.status?'down':''}">${x.status||'تعذّر'}${x.spa?' · جافاسكربت':''}</b></li>`).join('')}</ul></details>`:''}
@@ -568,6 +594,7 @@ function go(v,pid){S.view=v;S.pid=pid||null;S.cmp=null;S.filter='all';S.progress
 /* ---------- التصدير ---------- */
 function reportText(p,r){let t=`تقرير مِرآة — ${p.name}\n${p.url}\n${fmt(r.at)}\n\nالدرجة: ${r.score==null?'—':r.score}/100 (${r.level})\n${r.siteType?'نوع الموقع: '+r.siteType+'\n':''}${r.summary}\n\nالمحاور:\n`;
   Object.keys(CATS).forEach(k=>{const c=r.cats[k];t+=`- ${CATS[k][0]}: ${c&&c.score!=null?c.score+' ('+c.src+')':'لم يُفحص'}\n`});
+  if(r.first)t+='\nالانطباع الأول: '+r.first.text+'\n';if(r.journeys&&r.journeys.length)t+='\nرحلات الزائر:\n'+r.journeys.map(j=>'- '+j.task+' ('+j.ease+'): '+j.friction+' ← '+j.fix).join('\n')+'\n';
   t+='\nنقاط القوة:\n'+(r.strengths.map(s=>'- '+s.title+(s.why?': '+s.why:'')).join('\n')||'—');
   t+='\n\nنقاط الضعف:\n';r.issues.forEach((i,n)=>{t+=`\n${n+1}. [${SEV[i.sev]}] ${i.title} — ${CATS[i.cat][0]}${i.pages.length?' — '+i.pages.join('، '):''}\nالأثر: ${i.impact}\nالسبب المحتمل: ${i.cause}\nالحل: ${i.fix}\nالنتيجة المتوقعة: ${i.expected}\nالبرومت:\n${i.prompt}\n`});
   if(r.opps.length)t+='\nفرص التطوير:\n'+r.opps.map(o=>'- '+o.title+': '+o.detail).join('\n');
