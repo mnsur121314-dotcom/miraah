@@ -221,12 +221,18 @@ function shotOf(j,full){const l=j&&j.lighthouseResult;if(!l)return null;const fp
 const b64=d=>{const m=/^data:([^;]+);base64,(.*)$/.exec(d||'');return m?{mime:m[1],data:m[2]}:null};
 async function aiCall(prompt,images,sig){
   const parts=[{text:prompt}].concat(images.map(i=>({inline_data:{mime_type:i.mime,data:i.data}})));
-  const j=await api('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:0.3,maxOutputTokens:32768}}),signal:sig});
-  if(j.error){const e=new Error(j.error.message||'ai');e.code=j.error.code||j.error.status;throw e}
-  const c=(j.candidates||[])[0];const txt=((c&&c.content&&c.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
-  if(!txt)throw new Error('empty');
-  const s=txt.replace(/^```(?:json)?\s*/,'').replace(/```\s*$/,'').trim();
-  try{return JSON.parse(s)}catch(e){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(s.slice(a,b+1));throw new Error('invalid_json')}}
+  const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:0.3,maxOutputTokens:32768}});
+  let last;
+  for(let m=0;m<3;m++){
+    if(m)setLast('التحليل العميق بالذكاء الاصطناعي: محاولة بنموذج بديل ('+(m+1)+' من 3)');
+    try{const j=await api('/api/ai?m='+m,{method:'POST',headers:{'content-type':'application/json'},body,signal:sig});
+      if(j.error){const e=new Error(String(j.error.message||'ai'));e.code=String(j.error.code||j.error.status||'');throw e}
+      const c=(j.candidates||[])[0];const txt=((c&&c.content&&c.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
+      if(!txt){const e=new Error('empty'+(c&&c.finishReason?' ('+c.finishReason+')':j.promptFeedback&&j.promptFeedback.blockReason?' ('+j.promptFeedback.blockReason+')':''));throw e}
+      const s=txt.replace(/^```(?:json)?\s*/,'').replace(/```\s*$/,'').trim();
+      try{return JSON.parse(s)}catch(e){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e2){}}throw new Error('invalid_json'+(c&&c.finishReason?' ('+c.finishReason+')':''))}}
+    catch(e){if(e&&e.name==='AbortError')throw e;last=e;if(/missing_key|API key not valid|API_KEY_INVALID|PERMISSION_DENIED|forbidden/i.test(String(e.message)+e.code))break}}
+  throw last}
 function fileToImg(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(b64(c.toDataURL('image/jpeg',.82)))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
 const ASSET=/\.(pdf|jpe?g|png|gif|webp|svg|ico|zip|mp4|mp3|css|js|xml|json|txt|woff2?)$/i,MAXP=12;
 function setLast(t){S.progress[S.progress.length-1]=t;drawProg()}
@@ -243,12 +249,16 @@ async function gather(p,ev,sig){
   S.extra.forEach(u=>{if(!seen.has(u)){seen.add(u);queue.unshift(u)}});
   if(queue.length){step('اكتشاف الصفحات الداخلية وفحصها');
     while(queue.length&&ev.pages.length<MAXP){const batch=queue.splice(0,3);const rs=await Promise.all(batch.map(u=>getPage(u,sig)));rs.forEach(r=>{ev.pages.push(r);if(r.html)add(r.html,r.url)});setLast('اكتشاف الصفحات الداخلية وفحصها ('+ev.pages.length+' صفحة)')}}
-  step('قياس الأداء وسهولة الوصول عبر Google Lighthouse على الجوال وسطح المكتب (حتى دقيقة)');
-  const [m,d]=await Promise.all([psiM,psiD]);
+  const inner=ev.pages.filter(x=>x!==home&&x.status>=200&&x.status<300&&x.html&&!/\/(login|signin|admin|cart|checkout)/i.test(pathOf(x.url))).slice(0,3);
+  step('قياس الأداء وسهولة الوصول وتصوير '+(inner.length+1)+' صفحة عبر Google Lighthouse (حتى دقيقتين)');
+  const [m,d,...ins]=await Promise.all([psiM,psiD,...inner.map(x=>getPSI(x.url,'mobile',sig))]);
   if(m&&m.lighthouseResult)ev.psi=m;else ev.psiErr=psiErrMsg(m);
-  const sm=shotOf(m,false),sd=shotOf(d,false),fm=shotOf(m,true);ev.shots={};if(sm)ev.shots.mobile=sm;if(sd)ev.shots.desktop=sd;
-  [fm||sm,sd].forEach(x=>{const o=b64(x);if(o)ev.images.push(o)});
-  S.uploads.forEach(u=>ev.images.push(u))}
+  ev.innerPsi=ins.map((j,k)=>({j,url:inner[k].url})).filter(x=>x.j&&x.j.lighthouseResult);
+  const sm=shotOf(m,false),sd=shotOf(d,false),fm=shotOf(m,true),fd=shotOf(d,true);ev.shots={};if(sm)ev.shots.mobile=sm;if(sd)ev.shots.desktop=sd;
+  ev.imgLabels=[];const addImg=(x,l)=>{const o=b64(x);if(o){ev.images.push(o);ev.imgLabels.push(l)}};
+  addImg(fm||sm,'الرئيسية على الجوال'+(fm?' (الصفحة كاملة)':''));addImg(fd||sd,'الرئيسية على سطح المكتب'+(fd?' (الصفحة كاملة)':''));
+  ev.innerPsi.forEach(x=>addImg(shotOf(x.j,true)||shotOf(x.j,false),pathOf(x.url)+' على الجوال'));
+  S.uploads.forEach((u,k)=>{ev.images.push(u);ev.imgLabels.push('لقطة رفعها المالك '+(k+1))})}
 
 /* ---------- أدوات الواجهة ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
@@ -392,7 +402,7 @@ function aiPrompt(p,F,lh,ev,auto,prev){
   const data={url:p.url,pages:F.slice(0,10).map(f=>({path:f.path,status:f.status,title:f.title,description:f.desc,headings:f.heads.slice(0,14).map(h=>'h'+h.l+': '+h.t),navigation:f.nav,buttons:[...new Set(f.btns.map(b=>b.text).filter(Boolean))].slice(0,15),forms:f.forms,fields:f.ins.slice(0,12).map(i=>i.type+(i.lt?' «'+i.lt+'»':i.ph?' ('+i.ph+')':'')),images:f.imgs.length,jsRendered:f.spa,text:f.text.slice(0,1500)})),
     measured:{lighthouse:lh?{performance:lh.perf,accessibility:lh.a11y,seo:lh.seo,bestPractices:lh.bp,metrics:lh.metrics}:null,device:ev.perf,live:ev.lives},
     autoFindings:auto.map(i=>i.title),previousIssues:prev?prev.issues.filter(i=>i.src==='ai').map(i=>({key:i.key.replace(/^ai:/,''),title:i.title})):[]};
-  return `أنت «مِرآة»: خبير تجربة مستخدم (UX) وقابلية استخدام، تقيّم المواقع من منظور الزائر الحقيقي لا من منظور تقني. حلّل المنصة التالية اعتمادًا فقط على البيانات المرفقة${ev.images.length?' ولقطات الشاشة المرفقة ('+ev.images.length+'، أولها لقطة الجوال ثم سطح المكتب من Google Lighthouse ثم أي لقطات رفعها المالك)':''}.
+  return `أنت «مِرآة»: خبير تجربة مستخدم (UX) وقابلية استخدام، تقيّم المواقع من منظور الزائر الحقيقي لا من منظور تقني. حلّل المنصة التالية اعتمادًا فقط على البيانات المرفقة${ev.images.length?' ولقطات الشاشة المرفقة بالترتيب: '+(ev.imgLabels||[]).slice(0,8).join('، '):''}.
 المطلوب الأساسي: إلى أي حد يسهل على الزائر فهم الموقع واستخدامه وإنجاز ما جاء من أجله؟
 افحص بعمق:
 1. الانطباع الأول (اختبار الخمس ثوانٍ): هل يفهم الزائر فورًا ما هذا الموقع، ولمن، وماذا يفعل بعدها؟
@@ -446,13 +456,14 @@ async function runAnalysis(){
     const {out:issues,good}=F.length?runChecks(F,p.url,ev):{out:[],good:[]};
     liveChecks(ev.lives,issues);
     const lh=ev.psi?parsePSI(ev.psi):null;if(lh)psiIssues(lh,issues);
+    (ev.innerPsi||[]).forEach(x=>{const l2=parsePSI(x.j);if(!l2)return;const tmp=[];psiIssues(l2,tmp);tmp.forEach(t=>{const ex=issues.find(i=>i.key===t.key);if(ex){if(!ex.pages.includes(t.pages[0]))ex.pages.push(t.pages[0])}else issues.push(t)})});
     if(lh){if(lh.perf>=90)good.push({title:'أداء ممتاز على الجوال حسب Lighthouse ('+lh.perf+')',why:'الصفحة تظهر وتستجيب بسرعة.',leverage:'حافظ على ذلك عند إضافة صور أو سكربتات جديدة: ضغط الصور وتأجيل السكربتات.'});if(lh.a11y>=90)good.push({title:'سهولة وصول عالية حسب Lighthouse ('+lh.a11y+')',why:'معظم معايير الوصول الأساسية مستوفاة.',leverage:'اختبر الموقع بقارئ شاشة فعلي لإكمال الصورة.'})}
     ev.lives.forEach(lv=>{if(lv.w<=600&&!lv.overflow)good.push({title:'لا يوجد تمرير أفقي على الجوال ('+pathOf(lv.url)+')',why:'قِيس فعليًا على جهاز بعرض '+lv.w+'px.',leverage:'اختبر بقية الصفحات المهمة بالطريقة نفسها.'})});
     const prev=p.reports[p.reports.length-1]||null;let ai=null,aiErr='';
     if(F.length||ev.images.length){
       step('التحليل العميق بالذكاء الاصطناعي: طبيعة الموقع والتصميم والتجربة والمحتوى (حتى دقيقتين)');
-      try{ai=normAI(await aiCall(aiPrompt(p,F,lh,ev,issues,prev),ev.images.slice(0,6),sig))}
-      catch(e){if(e&&e.name==='AbortError')throw e;const m=String((e&&e.code)||'')+' '+String((e&&e.message)||'');aiErr=/missing_key/.test(m)?'لم يُضبط مفتاح الذكاء الاصطناعي (GEMINI_KEY) في إعدادات Netlify.':/429|RESOURCE_EXHAUSTED/.test(m)?'حصة الذكاء الاصطناعي المجانية انتهت مؤقتًا؛ أعد التحليل بعد قليل.':'تعذّر التحليل بالذكاء الاصطناعي هذه المرة.'}}
+      try{ai=normAI(await aiCall(aiPrompt(p,F,lh,ev,issues,prev),ev.images.slice(0,8),sig))}
+      catch(e){if(e&&e.name==='AbortError')throw e;const m=String((e&&e.code)||'')+' '+String((e&&e.message)||'');aiErr=/missing_key/.test(m)?'لم يُضبط مفتاح الذكاء الاصطناعي (GEMINI_KEY) في إعدادات Netlify.':/API key not valid|API_KEY_INVALID/i.test(m)?'مفتاح Gemini غير صحيح؛ انسخه من جديد والصقه في إعدادات Netlify.':/429|RESOURCE_EXHAUSTED|quota/i.test(m)?'حصة Gemini المجانية انتهت مؤقتًا؛ أعد التحليل بعد قليل.':/PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)?'خدمة Gemini غير مفعّلة لهذا المفتاح.':'تعذّر التحليل بالذكاء الاصطناعي هذه المرة.';aiErr+=' [التفاصيل: '+m.trim().slice(0,160)+']'}}
     step('حساب الدرجات وكتابة التقرير');
     const all=issues.concat(ai?ai.issues:[]).sort((a,b)=>(UXC.includes(b.cat)-UXC.includes(a.cat))||SO[a.sev]-SO[b.sev]||((b.src==='ai')-(a.src==='ai')));
     const by=k=>issues.filter(i=>i.cat===k);const hasF=F.length>0,hasLive=ev.lives.length>0;
@@ -460,10 +471,10 @@ async function runAnalysis(){
     set('a11y',[hasF?pen(by('a11y')):null,lh?lh.a11y:null],['فحص آلي','Lighthouse']);
     set('seo',[hasF?pen(by('seo')):null,lh?lh.seo:null],['فحص آلي','Lighthouse']);
     set('security',[hasF?pen(by('security')):null,lh?lh.bp:null],['فحص آلي','Lighthouse']);
-    set('mobile',[hasF?pen(by('mobile')):null,ai&&ev.images.length?ai.scores.mobile:null],['فحص آلي','ذكاء اصطناعي']);
+    set('mobile',[ai&&ev.images.length?ai.scores.mobile:null],['تحليل لقطات الجوال + فحص آلي']);if(cats.mobile.score!=null&&hasF)cats.mobile.score=Math.round(cats.mobile.score*.8+pen(by('mobile'))*.2);
     const dl=ev.perf&&ev.perf.load?Math.max(10,Math.min(96,Math.round(96-(ev.perf.load-1500)/70))):null;
     set('perf',[lh?lh.perf:dl],[lh?'Lighthouse':'توقيت التحميل على جهازك']);
-    set('ux',[ai?ai.scores.ux:null,ai&&ai.scores.ux!=null?null:(hasF?pen(by('ux')):null)],['تحليل تجربة المستخدم','فحص آلي']);if(ai&&ai.scores.ux!=null&&hasF)cats.ux.score=Math.round(ai.scores.ux*.8+pen(by('ux'))*.2);
+    set('ux',[ai?ai.scores.ux:null],['تحليل تجربة المستخدم + فحص آلي']);if(cats.ux.score!=null&&hasF)cats.ux.score=Math.round(cats.ux.score*.8+pen(by('ux'))*.2);
     set('design',[ai?ai.scores.design:null,null],['ذكاء اصطناعي']);
     set('content',[ai?ai.scores.content:null],['ذكاء اصطناعي']);
     if(cats.content.score!=null&&hasF)cats.content.score=Math.min(cats.content.score,pen(by('content')));
@@ -473,7 +484,7 @@ async function runAnalysis(){
     const ranked=Object.entries(cats).filter(([,c])=>c.score!=null).sort((a,b)=>b[1].score-a[1].score);
     const autoSum=(F.length?`فُحصت ${F.length} صفحة${lh?' مع تقرير Lighthouse للجوال':''}${hasLive?' وقياس حي على الجهاز':''}.`:`اعتمد التحليل على تقرير Google Lighthouse للجوال${ev.images.length?' ولقطات الشاشة':''}.`)+` رُصدت ${all.length} ملاحظة: ${cnt.critical} حرجة، ${cnt.high} مرتفعة، ${cnt.medium} متوسطة، ${cnt.low} منخفضة.`+(ranked.length?` أقوى المحاور ${CATS[ranked[0][0]][0]} (${ranked[0][1].score})، وأضعفها ${CATS[ranked[ranked.length-1][0]][0]} (${ranked[ranked.length-1][1].score}).`:'');
     const sources=[];if(F.length)sources.push(F.length+' صفحة HTML');if(lh)sources.push('Google Lighthouse');if(hasLive)sources.push('قياس حي');if(ev.images.length)sources.push(ev.images.length+' لقطة شاشة');if(ai)sources.push('تحليل بالذكاء الاصطناعي');
-    const checked=[];if(F.length)checked.push(F.length+' صفحة: الوسوم الأساسية، العناوين، الصور، الروابط، الأزرار، النماذج، الموارد غير المشفّرة، والمفاتيح المكشوفة');if(ev.headers)checked.push('ترويسات الأمان في استجابة الخادم');if(lh)checked.push('Google Lighthouse للجوال: الأداء، سهولة الوصول، SEO، أفضل الممارسات');ev.lives.forEach(lv=>checked.push('قياس حي لصفحة '+pathOf(lv.url)+' على جهاز بعرض '+lv.w+'px: التمرير الأفقي، أهداف اللمس، أحجام الخط، الصور المعطلة'));if(ev.perf&&ev.perf.load)checked.push('توقيت التحميل الفعلي على جهازك');if(ev.images.length&&ai)checked.push('التصميم البصري من '+ev.images.length+' لقطة شاشة');if(ai)checked.push('مراجعة الذكاء الاصطناعي لطبيعة الموقع والتجربة والمحتوى');
+    const checked=[];if(F.length)checked.push(F.length+' صفحة: الوسوم الأساسية، العناوين، الصور، الروابط، الأزرار، النماذج، الموارد غير المشفّرة، والمفاتيح المكشوفة');if(ev.headers)checked.push('ترويسات الأمان في استجابة الخادم');if(lh)checked.push('Google Lighthouse للجوال: الأداء، سهولة الوصول، SEO، أفضل الممارسات');if(ev.innerPsi&&ev.innerPsi.length)checked.push('Lighthouse وتصوير '+ev.innerPsi.length+' صفحة داخلية: '+ev.innerPsi.map(x=>pathOf(x.url)).join('، '));ev.lives.forEach(lv=>checked.push('قياس حي لصفحة '+pathOf(lv.url)+' على جهاز بعرض '+lv.w+'px: التمرير الأفقي، أهداف اللمس، أحجام الخط، الصور المعطلة'));if(ev.perf&&ev.perf.load)checked.push('توقيت التحميل الفعلي على جهازك');if(ev.images.length&&ai)checked.push('التصميم وتجربة الاستخدام من '+Math.min(8,ev.images.length)+' لقطة شاشة: '+(ev.imgLabels||[]).slice(0,8).join('، '));if(ai)checked.push('مراجعة الذكاء الاصطناعي لطبيعة الموقع والتجربة والمحتوى');
     const untested=['الوظائف التي تتطلب تفاعلًا فعليًا (إرسال النماذج، تسجيل الدخول، الدفع، السلة) لم تُنفَّذ؛ فُحصت بنيتها في الكود فقط.','الصفحات التي تتطلب تسجيل الدخول لا تظهر للأداة.'];
     if(!lh)untested.push('الأداء وسهولة الوصول وفق Google Lighthouse: '+(ev.psiErr||'لم يتوفر التقرير')+'.');
     if(!ai)untested.push('التصميم والهوية البصرية وتجربة المستخدم ووضوح المحتوى: تحتاج التحليل بالذكاء الاصطناعي'+(aiErr?' — '+aiErr:'')+'.');
@@ -565,6 +576,7 @@ function vReport(p,r,all){const prev=p.reports[p.reports.indexOf(r)-1];
   ${r.shots&&(r.shots.mobile||r.shots.desktop)?`<div class="card shots"><h3>موقعك كما يراه الزوار</h3><div class="shotrow">${r.shots.desktop?`<figure class="desk"><img src="${esc(r.shots.desktop)}" alt="لقطة الموقع على سطح المكتب"><figcaption>سطح المكتب</figcaption></figure>`:''}${r.shots.mobile?`<figure class="phone"><img src="${esc(r.shots.mobile)}" alt="لقطة الموقع على الجوال"><figcaption>الجوال</figcaption></figure>`:''}</div></div>`:''}
   ${r.first?`<div class="card fi ${r.first.clear?'ok':'no'}" style="margin-top:16px"><h3>الانطباع الأول <small>${r.first.clear?'واضح':'غير واضح'}</small></h3><p>${esc(r.first.text)}</p></div>`:''}
   ${r.journeys&&r.journeys.length?`<h3 class="sh">رحلات الزائر <span>${r.journeys.length}</span></h3><div class="cards">${r.journeys.map(j=>`<div class="card jr"><div class="jh"><h4>${esc(j.task)}</h4><span class="ease e${['سهلة','متوسطة','صعبة'].indexOf(j.ease)}">${esc(j.ease)}</span></div>${j.steps?`<p><span class="lab">الآن: </span>${esc(j.steps)}</p>`:''}${j.friction?`<p><span class="lab">ما يعيقه: </span>${esc(j.friction)}</p>`:''}${j.fix?`<p><span class="lab">التحسين: </span>${esc(j.fix)}</p>`:''}</div>`).join('')}</div>`:''}
+  ${r.aiErr?`<div class="warn"><b>لم يكتمل تحليل تجربة المستخدم:</b> ${esc(r.aiErr)}<br>لذلك لم تُقيَّم التجربة والتصميم والمحتوى. اضغط «إعادة التحليل» بعد معالجة السبب.</div>`:''}
   ${r.partial?`<p class="warn">التقييم جزئي: غُطّيت ${Object.values(r.cats).filter(c=>c.score!=null).length} من 8 محاور فقط، والدرجة محسوبة من المحاور المفحوصة. راجع «ما تعذّر فحصه» لإكمال الصورة.</p>`:''}
   <div class="grid2"><div class="card"><h3>التقييم حسب المحور</h3>${catRows(r.cats)}</div>${vMetrics(r)}</div>
   <h3 class="sh">مشكلات تجربة المستخدم <span>${uxl.length}</span></h3>
