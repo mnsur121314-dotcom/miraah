@@ -222,17 +222,21 @@ const b64=d=>{const m=/^data:([^;]+);base64,(.*)$/.exec(d||'');return m?{mime:m[
 async function aiCall(prompt,images,sig){
   const parts=[{text:prompt}].concat(images.map(i=>({inline_data:{mime_type:i.mime,data:i.data}})));
   const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:0.3,maxOutputTokens:32768}});
-  let last;
-  for(let m=0;m<3;m++){
-    if(m)setLast('التحليل العميق بالذكاء الاصطناعي: محاولة بنموذج بديل ('+(m+1)+' من 3)');
-    try{const j=await api('/api/ai?m='+m,{method:'POST',headers:{'content-type':'application/json'},body,signal:sig});
+  let last=null,sug='',idx=0;const tried=new Set();
+  for(let a=0;a<5;a++){
+    let q;if(sug&&!tried.has(sug)){q='model='+encodeURIComponent(sug);tried.add(sug)}else q='m='+(idx++);sug='';
+    if(a)setLast('التحليل العميق بالذكاء الاصطناعي: محاولة بنموذج بديل ('+(a+1)+' من 5)');
+    try{const j=await api('/api/ai?'+q,{method:'POST',headers:{'content-type':'application/json'},body,signal:sig});
       if(j.error){const e=new Error(String(j.error.message||'ai'));e.code=String(j.error.code||j.error.status||'');throw e}
       const c=(j.candidates||[])[0];const txt=((c&&c.content&&c.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
-      if(!txt){const e=new Error('empty'+(c&&c.finishReason?' ('+c.finishReason+')':j.promptFeedback&&j.promptFeedback.blockReason?' ('+j.promptFeedback.blockReason+')':''));throw e}
+      if(!txt)throw new Error('empty'+(c&&c.finishReason?' ('+c.finishReason+')':j.promptFeedback&&j.promptFeedback.blockReason?' ('+j.promptFeedback.blockReason+')':''));
       const s=txt.replace(/^```(?:json)?\s*/,'').replace(/```\s*$/,'').trim();
-      try{return JSON.parse(s)}catch(e){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e2){}}throw new Error('invalid_json'+(c&&c.finishReason?' ('+c.finishReason+')':''))}}
-    catch(e){if(e&&e.name==='AbortError')throw e;last=e;if(/missing_key|API key not valid|API_KEY_INVALID|PERMISSION_DENIED|forbidden/i.test(String(e.message)+e.code))break}}
-  throw last}
+      try{return JSON.parse(s)}catch(e){const x=s.indexOf('{'),y=s.lastIndexOf('}');if(x>=0&&y>x){try{return JSON.parse(s.slice(x,y+1))}catch(e2){}}throw new Error('invalid_json'+(c&&c.finishReason?' ('+c.finishReason+')':''))}}
+    catch(e){if(e&&e.name==='AbortError')throw e;if(!last||!/no_model/.test(String(e.message)))last=e;
+      if(/missing_key|API key not valid|API_KEY_INVALID|PERMISSION_DENIED|forbidden/i.test(String(e.message)+e.code))break;
+      if(/no_model/.test(String(e.message))&&!sug)break;
+      const g=/models\/(gemini-[\w.-]+)/i.exec(String(e.message).replace(/^[^]*?use\s+/i,''));if(g&&/use\s+models\//i.test(String(e.message)))sug=g[1]}}
+  throw last||new Error('ai')}
 function fileToImg(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(b64(c.toDataURL('image/jpeg',.82)))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
 const ASSET=/\.(pdf|jpe?g|png|gif|webp|svg|ico|zip|mp4|mp3|css|js|xml|json|txt|woff2?)$/i,MAXP=12;
 function setLast(t){S.progress[S.progress.length-1]=t;drawProg()}
